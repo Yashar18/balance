@@ -1,0 +1,1487 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تراز</title>
+<meta name="description" content="برنامه روزانه: برنامه هفته، کالری، آب، دویدن و هدف‌ها">
+<meta name="theme-color" content="#0b362a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" media="print" onload="this.media=\'all\'">
+<style>
+/* layout: week strip on top, stacked cards (two columns when wide), goals button docked at the bottom. white only, by request */
+:root{--paper:#fff;--ground:#f5f6f8;--ink:#16181d;--soft:#6a707a;--line:#e6e8ec;--green:#168a5b;--green-soft:#e5f4ed;--orange:#e56a2c;--orange-soft:#fdeee5;--blue:#2479c9;--blue-soft:#e6f1fb;--red:#c23b31;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.7 Vazirmatn,Tahoma,sans-serif;direction:rtl;-webkit-tap-highlight-color:transparent}
+main{max-width:860px;margin:auto;padding-block:18px 116px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.page{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.page{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+h1{font-size:23px;margin:0;font-weight:800}#date{color:var(--soft)}
+section{background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 1px 2px #1620300d,0 8px 24px #16203008;}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h2 small{font-weight:400;color:var(--soft);font-size:13px}
+input,button,select{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--paper);min-height:44px}
+input,select{padding:0 12px;min-width:0;width:100%}
+button{padding:0 16px;cursor:pointer;white-space:nowrap;transition:transform .12s,background .2s,color .2s}
+button:active{transform:scale(.95)}
+button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+button.plain{border:0;background:none;color:var(--soft);padding:0 8px;min-height:32px;font-size:13px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:disabled{opacity:.45;cursor:default}
+.add>button{flex:none}.add{display:flex;gap:8px;margin-top:12px}.add .num{width:92px;flex:none}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:9px 0}
+li.new{animation:rise .35s ease}
+li label{flex:1;display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer}
+li .t{flex:1;min-width:0;overflow-wrap:anywhere;transition:color .3s}
+li .n{color:var(--soft);font-size:13px}
+.tag{font-size:11px;color:var(--soft);background:var(--ground);border-radius:6px;padding:0 6px}
+.empty{color:var(--soft)}
+input[type=checkbox]{appearance:none;width:24px;height:24px;min-height:24px;flex:none;margin:0;padding:0;border:1.5px solid #a2a8b1;border-radius:8px;cursor:pointer;display:grid;place-content:center;transition:background .2s,border-color .2s}
+input[type=checkbox]:checked{background:var(--green);border-color:var(--green)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input.pop{animation:pop .4s}@keyframes pop{45%{transform:scale(1.35)}}
+input:checked+.t{color:var(--soft);text-decoration:line-through}
+.hero{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:140px;height:140px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+#arc{stroke:var(--green);stroke-dasharray:377;stroke-dashoffset:377;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3}
+.ring b{font-size:30px;font-weight:800}.ring span{font-size:12px;color:var(--soft)}
+.facts{display:grid;gap:6px;flex:1;min-width:0}
+.facts div{display:flex;justify-content:space-between;gap:8px;border-radius:12px;padding:4px 10px;background:var(--ground);font-size:13px}
+.over #arc{stroke:var(--red)}.over .ring b{color:var(--red)}
+#clock{font-size:38px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.running #clock{color:var(--orange)}.running #runBtn{background:var(--orange);border-color:var(--orange);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e56a2c77}100%{box-shadow:0 0 0 14px #e56a2c00}}
+#runBtn{width:100%;min-height:50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#sky{width:54px;height:54px;flex:none}#sky .orb{transform-origin:27px 27px;animation:breathe 4s ease-in-out infinite}#sky .rays{transform-origin:27px 27px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{transform:scale(1.12)}}
+#dayBar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}#dayBar i{display:block;height:100%;width:0;background:var(--green);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:12px;justify-content:space-between;color:var(--soft);font-size:13px}
+.stepper span:last-child{display:flex;align-items:center;gap:10px}.stepper button{width:44px;padding:0;font-size:20px}.stepper b{font-size:18px;color:var(--ink);min-width:24px;text-align:center}
+#cups{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:8px;margin-top:8px}
+#cups button{padding:0;height:56px;border:2px solid var(--blue-soft);border-radius:8px 8px 16px 16px;overflow:hidden;position:relative}
+#cups button::after{content:"";position:absolute;left:-60%;width:220%;aspect-ratio:1;top:110%;border-radius:42%;background:var(--blue);transition:top .7s cubic-bezier(.3,1.3,.5,1)}
+#cups button.full::after{top:22%;animation:wave 5s linear infinite}@keyframes wave{to{transform:rotate(360deg)}}
+.chips{display:grid;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.chips button{padding:4px 0;border:0;background:var(--ground);display:flex;flex-direction:column;align-items:center;line-height:1.6;min-height:52px}
+.chips button small{font-size:11px;color:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}.chips button[aria-pressed=true] small{color:#c9ccd2}
+.chips button.now{box-shadow:inset 0 0 0 2px var(--green)}
+.every{display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--soft);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats div{background:var(--ground);border-radius:14px;padding:10px 4px;font-size:12px;color:var(--soft)}.stats b{display:block;font-size:24px;color:var(--ink)}
+#heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#heat i{aspect-ratio:1;border-radius:8px;background:var(--line);animation:pop .5s backwards}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff5;border-top:1px solid var(--line);z-index:5;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;margin:auto;position:relative}
+#tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--soft);padding:6px 0;position:relative;z-index:1;line-height:1.5}
+#tabs button[aria-selected=true]{color:var(--ink);font-weight:700}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#tabs button[aria-selected=true] svg{transform:translateY(-2px) scale(1.15)}
+#slider{position:absolute;top:0;bottom:0;right:0;width:25%;background:var(--ground);border-radius:16px;transition:transform .4s cubic-bezier(.3,1.3,.5,1)}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;translate:-50% 0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;z-index:8;width:max-content;max-width:90%;animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-80px);opacity:0}}
+.burst{position:fixed;width:9px;height:9px;border-radius:3px;pointer-events:none;z-index:9}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.calc button{grid-column:1/-1}
+.hint{font-size:12px;color:var(--soft);margin:8px 0 0}
+#note{margin:0;color:var(--soft);font-size:13px;text-align:center;min-height:1.7em}
+.tabs{display:grid;gap:4px;background:var(--ground);padding:4px;border-radius:14px}.tabs button{border:0;background:none;padding:0 4px;min-height:36px}
+.tabs button[aria-selected=true]{background:var(--paper);font-weight:700;box-shadow:0 1px 4px #0002}
+.page>section:first-child:nth-last-child(n){min-width:0}
+.wide{width:100%;min-height:52px;font-weight:700}
+#monthSel{font-weight:700}
+.score{text-align:center;margin:14px 0 4px;color:var(--soft)}.score b{display:block;font-size:52px;line-height:1.2;font-weight:800;color:var(--ink)}
+.mark .t{flex:none;width:86px}.mark .track{flex:1;height:14px;border-radius:14px;background:var(--line);overflow:hidden;min-width:0}
+.mark .track i{display:block;height:100%;border-radius:14px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.mark b{width:52px;text-align:left;font-variant-numeric:tabular-nums}
+.line{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+.line .grid{stroke:var(--line);stroke-width:1}
+.line path.stroke{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.line .area{opacity:.1;animation:fade 1.4s}@keyframes fade{from{opacity:0}}
+.line circle{fill:#fff;stroke-width:3;animation:fade .6s .7s backwards}
+.line text{font:12px Vazirmatn,Tahoma,sans-serif;fill:var(--soft);text-anchor:middle}.line text.v{fill:var(--ink);font-weight:700}
+h3{font-size:14px;margin:18px 0 8px}
+button.soft{border:0;background:var(--ground);min-height:34px;font-size:13px;font-weight:500}
+#calCard .ring{width:190px;height:190px;margin:6px auto 14px}.ring b{font-size:40px}
+.ring.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.07)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.trio div{background:var(--ground);border-radius:14px;padding:8px 4px}.trio b{display:block;font-size:18px}.trio span{font-size:11px;color:var(--soft)}
+.search{position:relative;display:flex;align-items:center}.search svg{position:absolute;right:14px;width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search input{padding:0 44px;min-height:52px;border-radius:16px;background:var(--ground);border-color:transparent;transition:background .2s,border-color .2s,box-shadow .2s}
+.search input:focus{background:var(--paper);border-color:var(--green);box-shadow:0 0 0 4px var(--green-soft);outline:0}
+.search button{position:absolute;left:4px;border:0;background:none;font-size:22px;color:var(--soft);width:44px;padding:0}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}#cats::-webkit-scrollbar{display:none}
+#cats button{flex:none;min-height:36px;border-radius:20px;font-size:13px}#cats button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+#sugg{max-height:300px;overflow-y:auto;overscroll-behavior:contain;margin:0}
+#sugg:not(:empty){border:1px solid var(--line);border-radius:16px;margin-top:8px;padding:0 6px}
+#sugg li{padding:0;border-top:1px solid var(--line)}#sugg li:first-child{border:0}
+#sugg button{width:100%;border:0;background:none;display:flex;align-items:center;gap:10px;text-align:right;padding:8px 6px;white-space:normal;min-height:56px;line-height:1.5}
+#sugg button span{flex:1;min-width:0}#sugg button small{display:block;font-size:11px;color:var(--soft)}
+#sugg button b{flex:none;font-size:13px;color:var(--orange);background:var(--orange-soft);border-radius:10px;padding:2px 10px}
+#pick{margin-top:10px;border:2px solid var(--green);border-radius:18px;padding:14px;display:grid;gap:10px;animation:grow .35s cubic-bezier(.3,1.4,.5,1)}#pick[hidden]{display:none}
+@keyframes grow{from{opacity:0;transform:scale(.92) translateY(-8px)}}
+.who b{display:block;font-size:17px}.who span{font-size:12px;color:var(--soft)}
+#mealCal[readonly]{border-color:transparent;background:var(--orange-soft);pointer-events:none;border-radius:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row input{width:120px;text-align:center;font-size:22px;font-weight:800;color:var(--orange)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:44px;padding:0;font-size:22px}.qty b{min-width:44px;text-align:center;font-size:18px}
+.fly{position:fixed;z-index:9;pointer-events:none;background:var(--orange);color:#fff;border-radius:20px;padding:4px 14px;font-weight:800}
+#goalBox,#editBox,#proBox{position:fixed;inset:0;z-index:10;background:#10141c66;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}#goalBox[hidden],#editBox[hidden],#proBox[hidden]{display:none}
+.sheet{background:var(--paper);width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .4s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 12px}
+.or{display:flex;align-items:center;gap:10px;margin:20px 0 4px;font-size:12px;color:var(--soft)}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.calc label{font-size:12px;color:var(--soft);display:grid;gap:4px;min-width:0}.calc label.full{grid-column:1/-1}.calc input,.calc select{color:var(--ink);font-size:15px}
+button{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;pointer-events:none}
+h2{justify-content:flex-start;gap:10px}h2 .tt{flex:1;min-width:0}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.o{background:var(--orange-soft);color:var(--orange)}.ic.b{background:var(--blue-soft);color:var(--blue)}.ic.g{background:var(--green-soft);color:var(--green)}
+.flame svg{animation:flick 1.8s ease-in-out infinite;transform-origin:50% 90%}@keyframes flick{30%{transform:scale(1.08,.94) rotate(-4deg)}65%{transform:scale(.95,1.08) rotate(4deg)}}
+.drop svg{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px)}}
+.shoe svg{animation:step 1.6s ease-in-out infinite}@keyframes step{50%{transform:translateX(-3px) rotate(-8deg)}}
+section{border-radius:24px}
+.water{display:flex;align-items:center;gap:18px}
+.tank{width:148px;height:148px;flex:none;border-radius:50%;background:var(--blue-soft);position:relative;overflow:hidden;box-shadow:inset 0 0 0 4px #fff,0 0 0 2px var(--blue-soft);isolation:isolate}
+.tank u{position:absolute;inset:0;transform:translateY(108%);transition:transform .9s cubic-bezier(.25,1,.4,1);will-change:transform;z-index:-1}
+.tank i{position:absolute;left:-50%;width:200%;aspect-ratio:1;top:0;border-radius:43%;background:var(--blue);will-change:transform;animation:wave 7s linear infinite}
+.tank i+i{opacity:.4;border-radius:40%;animation-duration:11s;animation-direction:reverse;margin-top:-6px}
+.tank div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;transition:color .4s}.tank b{font-size:34px}.tank span{font-size:12px}.tank.deep div{color:#fff}
+.side{flex:1;display:grid;gap:8px;min-width:0}.side button{min-height:48px;white-space:normal;padding:0 8px}
+.bubble{position:absolute;bottom:0;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none}
+.dial{position:relative;width:170px;height:170px;margin:4px auto 14px}.dial svg{width:100%;height:100%}
+.dial circle{fill:none;stroke:var(--ground);stroke-width:9}.dial .spin{stroke:var(--green);stroke-linecap:round;stroke-dasharray:40 350;transform-origin:70px 70px;opacity:.35;animation:spin 9s linear infinite}
+.dial div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4}.dial span{font-size:12px;color:var(--soft)}
+.running .dial .spin{stroke:var(--orange);opacity:1;stroke-dasharray:110 280;animation-duration:1.4s}
+#runCard .trio{margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.days button{padding:8px 0;border:0;background:var(--ground);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.3;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.days span{font-size:12px;color:var(--soft)}.days b{font-size:17px}
+.days i,.bar{display:block;background:#dfe2e7;border-radius:8px;overflow:hidden}.days i{width:24px;height:4px}.days i::after{content:"";display:block;height:100%;width:var(--p,0);background:var(--green);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.days button.now{box-shadow:inset 0 0 0 2px var(--green)}
+.days button[aria-pressed=true]{background:var(--ink);color:#fff;transform:translateY(-4px)}.days button[aria-pressed=true] span{color:#c9ccd2}.days button[aria-pressed=true] i{background:#ffffff40}
+.bar{height:8px;background:var(--ground);margin:0 0 4px}.bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(to left,#168a5b,#35b985);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#quick{display:flex;flex-wrap:wrap;gap:6px}#quick:not(:empty){margin-top:10px}#quick button{border-radius:20px;border-style:dashed;min-height:36px;font-size:13px;animation:grow .35s cubic-bezier(.3,1.4,.5,1) backwards}
+#weekTasks,#aims,#yearAims{display:grid;gap:8px;margin-top:12px}
+#weekTasks li,#aims li,#yearAims li{border:0;background:var(--ground);border-radius:14px;padding:8px 12px;transition:background .3s,transform .15s}
+#weekTasks li:has(:checked),#aims li:has(:checked),#yearAims li:has(:checked){background:var(--green-soft)}
+li:has(label):active{transform:scale(.98)}
+input[type=checkbox]{border-radius:50%;width:26px;height:26px;min-height:26px;background:var(--paper)}
+input.pop::after{animation:tickin .35s .05s backwards}@keyframes tickin{from{opacity:0;scale:0}}
+button.ed{border:0;background:none;color:#8a909a;width:36px;min-height:36px;padding:0;border-radius:50%;flex:none;display:grid;place-content:center}button.ed svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}button.ed:active{background:#2479c918;color:var(--blue)}
+#editSave{flex:1}
+button.del{border:0;background:none;color:#9aa0aa;width:36px;min-height:36px;padding:0;font-size:22px;border-radius:50%;flex:none}button.del:active{background:#c23b3118;color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles div{border-radius:18px;padding:14px 12px;animation:grow .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.tiles div:nth-child(2){animation-delay:.07s}.tiles div:nth-child(3){animation-delay:.14s}.tiles div:nth-child(4){animation-delay:.21s}
+.tiles b{display:block;font-size:28px;line-height:1.3}.tiles span{font-size:12px;color:var(--soft)}
+.tg{background:var(--green-soft)}.to{background:var(--orange-soft)}.tb{background:var(--blue-soft)}.tk{background:var(--ground)}
+.tabs button{transition:background .3s,box-shadow .3s,transform .12s}
+.empty{animation:fade .5s}
+.nm{display:block}.nm em{font-style:normal;color:var(--green);font-weight:800}
+#sugg button>span{display:block}#sugg{max-height:none;overflow:visible}
+.hgroup{flex:1;min-width:0}.logo.mini{width:48px;height:48px;flex:none}
+#splash{position:fixed;inset:0;z-index:20;background:#0b362a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:leave .25s 1.5s linear forwards}
+#splash .logo{width:150px;height:150px;margin-bottom:16px;animation:pop-in .4s cubic-bezier(.2,.8,.3,1) backwards;will-change:transform,opacity}
+#splash b{font-size:28px;font-weight:800}#splash span{color:#a9d9c5}
+@keyframes pop-in{from{opacity:0;transform:scale(.85)}}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+#welcome{position:fixed;inset:0;z-index:15;background:linear-gradient(180deg,#e3f6ec,#fff 45%);overflow-y:auto;display:flex;animation:fade .4s}#welcome[hidden]{display:none}
+.wbox{margin:auto;width:100%;max-width:420px;padding:16px 24px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;text-align:center;gap:14px}
+#wSkip{align-self:flex-end}
+.step{display:flex;flex-direction:column;align-items:center;min-height:400px;justify-content:center;animation:slide .45s cubic-bezier(.2,.8,.2,1)}.step[hidden]{display:none}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}}
+.step h1{font-size:27px;margin-top:18px}.step p{margin:4px 0 18px;color:var(--soft)}
+.logo.big{width:132px;height:132px;border-radius:30px;box-shadow:0 18px 40px #0f4a3a55;flex:none}
+.art{font-size:64px;width:128px;height:128px;border-radius:50%;background:var(--paper);display:grid;place-content:center;box-shadow:0 14px 34px #1620301a;animation:bob 2.4s ease-in-out infinite}
+.feat{width:100%;display:grid;gap:8px;margin:0;text-align:right}.feat li{border:0;background:var(--paper);border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px #16203012;animation:rise .5s backwards}
+.feat li:nth-child(1){animation-delay:0.98s}.feat li:nth-child(2){animation-delay:1.06s}.feat li:nth-child(3){animation-delay:1.14s}
+.feat b{width:30px;height:30px;border-radius:10px;display:grid;place-content:center;flex:none}.feat .o{background:var(--orange-soft);color:var(--orange)}.feat .g{background:var(--green-soft);color:var(--green)}.feat .b{background:var(--blue-soft);color:var(--blue)}
+#wName{text-align:center;font-size:20px;min-height:56px;border-radius:18px}
+.big-step{display:flex;align-items:center;gap:22px}.big-step button{width:60px;height:60px;border-radius:50%;font-size:30px;padding:0}.big-step b{font-size:52px;min-width:70px}
+.dots{display:flex;justify-content:center;gap:6px}.dots i{width:8px;height:8px;border-radius:8px;background:#cfd8d3;transition:width .35s,background .35s}.dots i.on{width:26px;background:var(--green)}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+button,input,select,label{touch-action:manipulation}
+.flame svg,.drop svg,.shoe svg{animation-iteration-count:3}
+.off,.off *{animation-play-state:paused!important}
+.bar i,.days i::after{transition-duration:.45s}
+#arc{transition:stroke-dashoffset .6s cubic-bezier(.25,1,.5,1),stroke .3s}
+#units[hidden],#gramRow[hidden]{display:none}#gramRow{display:grid;gap:8px}#gramChips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#gramChips button{padding:0;min-height:38px;font-size:13px}#approx:empty{display:none}#approx{margin:0;text-align:center}
+/* calm and light: motion only answers a touch */
+section{box-shadow:none;border:1px solid var(--line)}
+#sky .orb,#sky .rays,.flame svg,.drop svg,.shoe svg,.dial .spin,.art,#cups button::after{animation:none}
+.tank i{animation:none;will-change:auto}.tank u{will-change:auto}
+.tank.pour i{animation:wave 2.4s linear}
+.running .dial .spin{animation:spin 2s linear infinite}
+nav{background:#fff}
+section{contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.typing nav{display:none}
+.typing *{animation-play-state:paused!important}
+.typing .sheet,.typing .sheet *,.typing #welcome .step{animation-play-state:running!important}
+.procard{background:#0b362a;color:#fff;border-color:#0b362a}.procard p{color:#a9d9c5;margin:0 0 12px}
+.procard button,.gold{background:linear-gradient(90deg,#ffc53d,#ffe08a);border:0;color:#2b2200;font-weight:800}
+#proTop{flex:none;min-height:34px;padding:0 12px;border:0;border-radius:20px;background:linear-gradient(90deg,#ffc53d,#ffe08a);color:#2b2200;font-size:12px;font-weight:800}
+.sheet.pro{padding:0 0 calc(20px + env(safe-area-inset-bottom,0px));max-height:94dvh;background:#f7f8f6}
+.hero2{position:relative;text-align:center;color:#fff;background:radial-gradient(120% 120% at 50% 0,#1f7a59,#07261f);padding:26px 20px 22px;border-radius:26px 26px 26px 26px}
+.hero2 h2{justify-content:center;font-size:28px;margin:6px 0 0}.hero2 p{margin:0;color:#a9d9c5}.crown{width:68px;height:68px}
+#proClose,#adClose{position:absolute;left:12px;top:12px;width:40px;min-height:40px;padding:0;border-radius:50%;border:0;background:#ffffff24;color:#fff;font-size:24px}
+.perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 16px 0;margin:0}
+.perks li{border:0;background:var(--paper);border-radius:16px;padding:10px;align-items:flex-start;gap:8px;box-shadow:0 2px 10px #0b362a0f}
+.perks i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#ffd45e;color:#2b2200;display:grid;place-content:center;font-size:12px;font-weight:800;flex:none}
+.perks b{display:block;font-size:13px}.perks small{display:block;font-size:11px;color:var(--soft);line-height:1.6}
+#plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 16px 14px;align-items:stretch}
+#plans button{position:relative;overflow:visible;display:flex;flex-direction:column;align-items:center;padding:14px 2px 10px;border:2px solid var(--line);border-radius:20px;line-height:1.7;white-space:normal}
+#plans b{font-size:22px}#plans small{font-size:11px;color:var(--soft)}#plans button[aria-pressed=true]{border-color:#e9a400;background:#fff7df;box-shadow:0 8px 20px #e9a40033}
+#plans em{position:absolute;top:-11px;font-style:normal;font-size:10px;background:#0b362a;color:#ffd45e;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.sheet.pro .gold{display:block;width:calc(100% - 32px);margin:0 16px;min-height:54px;border-radius:16px;font-size:16px}.sheet.pro .hint{padding:0 16px;text-align:center}
+.test{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px}.test[hidden]{display:none}
+.lock{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1.5px dashed #d9a400;background:#fff9e8;color:#7a5a00;border-radius:16px;font-size:13px;white-space:normal;padding:8px 12px}
+.lock svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h3.split{display:flex;justify-content:space-between;align-items:center}
+#sugg button.locked b{background:#fff3cc;color:#7a5a00}
+#focusClock{font-size:40px;font-weight:800;text-align:center}.mins,#ready{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}#ready button{white-space:normal;padding:8px 4px;font-size:13px;line-height:1.6}
+.mins button[aria-pressed=true]{background:var(--ink);color:#fff}
+#medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+#medals div{background:var(--ground);border-radius:16px;padding:10px 4px;font-size:11px;color:var(--soft);line-height:1.7}#medals i{display:block;font-style:normal;font-size:26px;filter:grayscale(1);opacity:.35}
+#medals .got{background:#fff7df;color:var(--ink);font-weight:700}#medals .got i{filter:none;opacity:1}
+#adBox{position:fixed;inset:0;z-index:11;background:#07140fb3;display:flex;padding:20px;overflow-y:auto;animation:fade .25s}#adBox[hidden]{display:none}
+.ad{margin:auto;width:100%;max-width:340px;background:var(--paper);border-radius:28px;overflow:hidden;padding-bottom:8px;text-align:center;animation:grow .3s cubic-bezier(.2,.9,.3,1)}
+.ad .hero2{border-radius:0}.ad ul{margin:14px 20px 0;text-align:right}.ad li{border:0;padding:5px 0;gap:8px;font-size:14px}.ad li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#ffd45e;color:#2b2200;display:grid;place-content:center;font-size:12px;font-weight:800;flex:none}
+.price{margin:12px 0;color:var(--soft)}.price b{color:var(--ink);font-size:24px}
+.ad .gold{display:block;width:calc(100% - 32px);margin:0 16px;border-radius:16px}.ad .plain{display:block;min-height:44px}
+#splash b{font-size:72px;font-weight:800;line-height:1.3}
+#splash .script{width:170px;color:#ffd45e;margin-bottom:14px}
+.step h1.brand{font-size:58px;margin:10px 0 0;line-height:1.35}.step .script{width:140px;color:var(--green);flex:none}
+@media(prefers-reduced-motion:reduce){.line path.stroke{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:360px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="splash"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<linearGradient id="bgs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c7a5a"/><stop offset=".55" stop-color="#0f4a3a"/><stop offset="1" stop-color="#07261f"/></linearGradient>
+<radialGradient id="gls" cx=".3" cy=".18" r=".8"><stop offset="0" stop-color="#7dffc4" stop-opacity=".45"/><stop offset="1" stop-color="#7dffc4" stop-opacity="0"/></radialGradient>
+<linearGradient id="rgs" gradientUnits="userSpaceOnUse" x1="120" y1="400" x2="400" y2="110"><stop offset="0" stop-color="#3fe0a0"/><stop offset=".6" stop-color="#d8f27a"/><stop offset="1" stop-color="#ffc53d"/></linearGradient>
+<linearGradient id="cks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeedd"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#bgs)"/><rect width="512" height="512" rx="116" fill="url(#gls)"/>
+<circle cx="256" cy="256" r="156" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="34"/>
+<path class="ringline" d="M256 100A156 156 0 1 0 412 256A156 156 0 0 0 366.3 145.7" fill="none" stroke="url(#rgs)" stroke-width="34" stroke-linecap="round" pathLength="1"/>
+<path class="tickline" d="M184 262l52 54 100-112" fill="none" stroke="url(#cks)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<g class="sun"><circle cx="366" cy="146" r="40" fill="#ffc53d" fill-opacity=".28"/><circle cx="366" cy="146" r="25" fill="#ffd45e"/><circle cx="358" cy="138" r="8" fill="#fff" fill-opacity=".8"/></g></svg><b>تراز</b><svg class="script" viewBox="48 -659 2077 683" role="img" aria-label="Taraz"><path fill="currentColor" d="M718 -634 705 -649C664 -579 659 -574 623 -574L560 -576L363 -584C188 -584 58 -489 58 -361C58 -329 65 -301 83 -266L158 -315C139 -364 135 -379 135 -407C135 -463 161 -506 210 -529C235 -541 272 -546 325 -546C346 -546 366 -545 416 -541L335 -215C299 -68 280 -43 195 -39L160 0C401 0 416 -2 497 -47L499 -55C455 -49 391 -45 337 -45L291 -47C368 -112 393 -148 410 -224L488 -537C619 -526 620 -526 640 -526C687 -526 694 -535 718 -634ZM991 -99V-128C972 -116 906 -69 890 -69C880 -69 878 -82 878 -91C878 -128 923 -311 935 -360C939 -366 959 -391 964 -396C930 -405 886 -411 846 -411C779 -411 772 -404 726 -372C699 -353 674 -342 655 -312C605 -234 586 -133 586 -70C586 -40 594 14 629 14C666 14 756 -61 808 -97L801 -52C795 -18 789 13 813 13C838 13 962 -78 991 -99ZM814 -136C784 -114 718 -60 692 -60C666 -60 661 -87 661 -111C661 -175 681 -248 707 -299C724 -334 740 -363 785 -363C810 -363 841 -356 866 -351ZM1329 -403C1310 -409 1302 -411 1292 -411C1274 -411 1253 -402 1226 -383L1167 -340C1168 -348 1170 -353 1170 -356C1178 -389 1179 -395 1179 -400C1179 -406 1173 -411 1166 -411C1153 -411 1065 -368 1004 -331L1001 -304C1055 -332 1061 -334 1073 -334C1086 -334 1092 -327 1092 -313C1092 -299 1082 -252 1070 -209L1010 10L1087 -19L1162 -304C1196 -329 1219 -339 1246 -339C1268 -339 1281 -331 1299 -308ZM1711 -99V-128C1692 -116 1626 -69 1610 -69C1600 -69 1598 -82 1598 -91C1598 -128 1643 -311 1655 -360C1659 -366 1679 -391 1684 -396C1650 -405 1606 -411 1566 -411C1499 -411 1492 -404 1446 -372C1419 -353 1394 -342 1375 -312C1325 -234 1306 -133 1306 -70C1306 -40 1314 14 1349 14C1386 14 1476 -61 1528 -97L1521 -52C1515 -18 1509 13 1533 13C1558 13 1682 -78 1711 -99ZM1534 -136C1504 -114 1438 -60 1412 -60C1386 -60 1381 -87 1381 -111C1381 -175 1401 -248 1427 -299C1444 -334 1460 -363 1505 -363C1530 -363 1561 -356 1586 -351ZM2108 -136C2108 -149 2105 -159 2094 -181C2085 -175 2076 -169 2066 -163C2053 -155 2051 -154 2035 -142C2044 -122 2046 -113 2046 -101C2046 -69 2020 -44 1988 -44C1953 -44 1925 -53 1808 -105L1851 -147L2078 -365L2114 -402V-409C2115 -415 2115 -422 2115 -422V-426C2074 -398 2067 -396 2015 -396L1878 -399H1870C1842 -399 1840 -397 1792 -269L1810 -250L1824 -279C1845 -326 1855 -334 1898 -336L1967 -337C1993 -338 1994 -338 2015 -343L1686 -43V-37C1686 -32 1687 -27 1689 -18L1737 -47C1751 -42 1764 -38 1769 -37C1769 -37 1816 -21 1836 -13C1890 6 1920 13 1944 13C1979 13 2004 -1 2052 -48C2093 -87 2108 -111 2108 -136Z"/></svg><span>هر روز، یک قدم بهتر</span></div>
+<div id="welcome" hidden><div class="wbox">
+<button type="button" class="soft" id="wSkip">رد کردن</button>
+<div class="step"><svg class="logo big" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<linearGradient id="bgw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c7a5a"/><stop offset=".55" stop-color="#0f4a3a"/><stop offset="1" stop-color="#07261f"/></linearGradient>
+<radialGradient id="glw" cx=".3" cy=".18" r=".8"><stop offset="0" stop-color="#7dffc4" stop-opacity=".45"/><stop offset="1" stop-color="#7dffc4" stop-opacity="0"/></radialGradient>
+<linearGradient id="rgw" gradientUnits="userSpaceOnUse" x1="120" y1="400" x2="400" y2="110"><stop offset="0" stop-color="#3fe0a0"/><stop offset=".6" stop-color="#d8f27a"/><stop offset="1" stop-color="#ffc53d"/></linearGradient>
+<linearGradient id="ckw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeedd"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#bgw)"/><rect width="512" height="512" rx="116" fill="url(#glw)"/>
+<circle cx="256" cy="256" r="156" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="34"/>
+<path class="ringline" d="M256 100A156 156 0 1 0 412 256A156 156 0 0 0 366.3 145.7" fill="none" stroke="url(#rgw)" stroke-width="34" stroke-linecap="round" pathLength="1"/>
+<path class="tickline" d="M184 262l52 54 100-112" fill="none" stroke="url(#ckw)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<g class="sun"><circle cx="366" cy="146" r="40" fill="#ffc53d" fill-opacity=".28"/><circle cx="366" cy="146" r="25" fill="#ffd45e"/><circle cx="358" cy="138" r="8" fill="#fff" fill-opacity=".8"/></g></svg><h1 class="brand">تراز</h1><svg class="script" viewBox="48 -659 2077 683" role="img" aria-label="Taraz"><path fill="currentColor" d="M718 -634 705 -649C664 -579 659 -574 623 -574L560 -576L363 -584C188 -584 58 -489 58 -361C58 -329 65 -301 83 -266L158 -315C139 -364 135 -379 135 -407C135 -463 161 -506 210 -529C235 -541 272 -546 325 -546C346 -546 366 -545 416 -541L335 -215C299 -68 280 -43 195 -39L160 0C401 0 416 -2 497 -47L499 -55C455 -49 391 -45 337 -45L291 -47C368 -112 393 -148 410 -224L488 -537C619 -526 620 -526 640 -526C687 -526 694 -535 718 -634ZM991 -99V-128C972 -116 906 -69 890 -69C880 -69 878 -82 878 -91C878 -128 923 -311 935 -360C939 -366 959 -391 964 -396C930 -405 886 -411 846 -411C779 -411 772 -404 726 -372C699 -353 674 -342 655 -312C605 -234 586 -133 586 -70C586 -40 594 14 629 14C666 14 756 -61 808 -97L801 -52C795 -18 789 13 813 13C838 13 962 -78 991 -99ZM814 -136C784 -114 718 -60 692 -60C666 -60 661 -87 661 -111C661 -175 681 -248 707 -299C724 -334 740 -363 785 -363C810 -363 841 -356 866 -351ZM1329 -403C1310 -409 1302 -411 1292 -411C1274 -411 1253 -402 1226 -383L1167 -340C1168 -348 1170 -353 1170 -356C1178 -389 1179 -395 1179 -400C1179 -406 1173 -411 1166 -411C1153 -411 1065 -368 1004 -331L1001 -304C1055 -332 1061 -334 1073 -334C1086 -334 1092 -327 1092 -313C1092 -299 1082 -252 1070 -209L1010 10L1087 -19L1162 -304C1196 -329 1219 -339 1246 -339C1268 -339 1281 -331 1299 -308ZM1711 -99V-128C1692 -116 1626 -69 1610 -69C1600 -69 1598 -82 1598 -91C1598 -128 1643 -311 1655 -360C1659 -366 1679 -391 1684 -396C1650 -405 1606 -411 1566 -411C1499 -411 1492 -404 1446 -372C1419 -353 1394 -342 1375 -312C1325 -234 1306 -133 1306 -70C1306 -40 1314 14 1349 14C1386 14 1476 -61 1528 -97L1521 -52C1515 -18 1509 13 1533 13C1558 13 1682 -78 1711 -99ZM1534 -136C1504 -114 1438 -60 1412 -60C1386 -60 1381 -87 1381 -111C1381 -175 1401 -248 1427 -299C1444 -334 1460 -363 1505 -363C1530 -363 1561 -356 1586 -351ZM2108 -136C2108 -149 2105 -159 2094 -181C2085 -175 2076 -169 2066 -163C2053 -155 2051 -154 2035 -142C2044 -122 2046 -113 2046 -101C2046 -69 2020 -44 1988 -44C1953 -44 1925 -53 1808 -105L1851 -147L2078 -365L2114 -402V-409C2115 -415 2115 -422 2115 -422V-426C2074 -398 2067 -396 2015 -396L1878 -399H1870C1842 -399 1840 -397 1792 -269L1810 -250L1824 -279C1845 -326 1855 -334 1898 -336L1967 -337C1993 -338 1994 -338 2015 -343L1686 -43V-37C1686 -32 1687 -27 1689 -18L1737 -47C1751 -42 1764 -38 1769 -37C1769 -37 1816 -21 1836 -13C1890 6 1920 13 1944 13C1979 13 2004 -1 2052 -48C2093 -87 2108 -111 2108 -136Z"/></svg><p>خوش آمدی؛ همه روزت در یک جا</p>
+<ul class="feat"><li><b class="o">۱</b><span>کالری، آب و دویدنِ امروز</span></li><li><b class="g">۲</b><span>برنامه هفته و نمره هر هفته</span></li><li><b class="b">۳</b><span>هدف‌های ماه و سال</span></li></ul></div>
+<div class="step" hidden><div class="art">👋</div><h1>اسمت چیست؟</h1><p>تا هر روز با اسم خودت سلام کنیم</p><input id="wName" placeholder="اسم تو (اختیاری)" aria-label="اسم" maxlength="20" autocomplete="off"></div>
+<div class="step" hidden><div class="art drops">💧</div><h1>روزی چند لیوان آب؟</h1><p>بعداً هم می‌توانی عوضش کنی</p><div class="big-step"><button type="button" id="wLess" aria-label="کمتر">−</button><b id="wWater">۸</b><button type="button" id="wMore" aria-label="بیشتر">+</button></div></div>
+<div class="dots"><i></i><i></i><i></i></div>
+<button type="button" class="main wide" id="wNext">شروع کنیم</button></div></div>
+<main>
+<header><svg class="logo mini" viewBox="0 0 512 512" aria-hidden="true"><defs>
+<linearGradient id="bgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c7a5a"/><stop offset=".55" stop-color="#0f4a3a"/><stop offset="1" stop-color="#07261f"/></linearGradient>
+<radialGradient id="glh" cx=".3" cy=".18" r=".8"><stop offset="0" stop-color="#7dffc4" stop-opacity=".45"/><stop offset="1" stop-color="#7dffc4" stop-opacity="0"/></radialGradient>
+<linearGradient id="rgh" gradientUnits="userSpaceOnUse" x1="120" y1="400" x2="400" y2="110"><stop offset="0" stop-color="#3fe0a0"/><stop offset=".6" stop-color="#d8f27a"/><stop offset="1" stop-color="#ffc53d"/></linearGradient>
+<linearGradient id="ckh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeedd"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#bgh)"/><rect width="512" height="512" rx="116" fill="url(#glh)"/>
+<circle cx="256" cy="256" r="156" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="34"/>
+<path class="ringline" d="M256 100A156 156 0 1 0 412 256A156 156 0 0 0 366.3 145.7" fill="none" stroke="url(#rgh)" stroke-width="34" stroke-linecap="round" pathLength="1"/>
+<path class="tickline" d="M184 262l52 54 100-112" fill="none" stroke="url(#ckh)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+<g class="sun"><circle cx="366" cy="146" r="40" fill="#ffc53d" fill-opacity=".28"/><circle cx="366" cy="146" r="25" fill="#ffd45e"/><circle cx="358" cy="138" r="8" fill="#fff" fill-opacity=".8"/></g></svg><div class="hgroup"><h1 id="hello">تراز</h1><div id="date"></div></div><button type="button" id="proTop"></button><svg id="sky" viewBox="0 0 54 54" aria-hidden="true"></svg></header>
+<div id="dayBar"><i></i></div>
+
+<div class="page" id="p-today">
+<section id="calCard"><h2><span class="ic o flame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 1 1 2 1 3 2-1 3-4 2-8z"/></svg></span><span class="tt">کالری امروز</span><button class="soft" id="editGoal">تنظیم هدف</button></h2>
+<div class="ring"><svg width="190" height="190" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" stroke="#eceef1"/><circle id="arc" cx="70" cy="70" r="60"/></svg><div><b id="left">۰</b><span id="leftLabel">مانده</span></div></div>
+<div class="trio"><div><b id="goal"></b><span>هدف</span></div><div><b id="eaten"></b><span>خورده‌ای</span></div><div><b id="burned"></b><span>با دویدن سوزاندی</span></div></div>
+<h3>چی خوردی؟</h3>
+<div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="mealName" placeholder="اسم غذا را بنویس، مثلاً برنج" aria-label="جستجوی غذا" maxlength="60" autocomplete="off" enterkeyhint="search"><button id="clearFood" type="button" aria-label="پاک کردن" hidden>×</button></div>
+<ul id="sugg" aria-label="پیشنهادها"></ul>
+<div id="cats"></div>
+<div id="pick" hidden><div class="who"><b id="pickName"></b><span id="pickUnit"></span></div>
+<div class="tabs" id="units"></div>
+<div class="row" id="qtyRow"><span id="qtyLabel">چند تا؟</span><span class="qty"><button type="button" id="qLess" aria-label="کمتر">−</button><b id="qtyNum">۱</b><button type="button" id="qMore" aria-label="بیشتر">+</button></span></div>
+<div id="gramRow" hidden><label class="row"><span id="gramLabel">چند گرم؟</span><input id="gramIn" inputmode="numeric"></label><div id="gramChips"></div></div>
+<p class="hint" id="approx"></p>
+<label class="row"><span id="calLabel">کالری</span><input id="mealCal" inputmode="numeric" readonly></label>
+<button class="main wide" id="mealAdd">ثبت غذا</button></div>
+<h3 class="split">خورده‌های امروز <button type="button" class="soft" id="again">تکرار دیروز</button></h3><ul id="meals"></ul>
+<p class="hint">کالری‌ها تقریبی‌اند و با مقدار روغن و دستور پخت فرق می‌کنند.</p></section>
+<section id="waterCard"><h2><span class="ic b drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11.500a6 6 0 0 1-12 0C6 10 12 3 12 3z"/></svg></span><span class="tt">آب</span><small id="waterSum"></small></h2>
+<div class="water"><div class="tank" id="tank"><u><i></i><i></i></u><div><b id="waterNow">۰</b><span id="waterPct"></span></div></div>
+<div class="side"><button class="main" id="drink">یک لیوان خوردم</button><button id="undrink">برگرداندن</button></div></div>
+<div class="stepper"><span>هدف روزانه (لیوان)</span><span><button id="less" aria-label="کمتر">−</button><b id="waterGoal"></b><button id="more" aria-label="بیشتر">+</button></span></div></section>
+<section id="runCard"><h2><span class="ic g shoe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-6l5 1 4 3 7 1.500c1.500.500 2 1.500 2 3H6c-2 0-3-1-3-2.500zM10 12l1.500-2M13 13.500l1.500-2"/></svg></span><span class="tt">دویدن</span><small id="runSum"></small></h2>
+<div class="dial"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62"/><circle class="spin" cx="70" cy="70" r="62"/></svg><div><b id="clock">۰۰:۰۰</b><span id="runState">آماده‌ای؟</span></div></div>
+<button class="main wide" id="runBtn">شروع دویدن</button>
+<div class="trio"><div><b id="runTotalKm"></b><span>کیلومتر</span></div><div><b id="runTotalMin"></b><span>دقیقه</span></div><div><b id="runTotalCal"></b><span>کالری</span></div></div>
+<h3>ثبت مسافت</h3>
+<div class="add"><input id="runKm" inputmode="decimal" placeholder="کیلومتر" aria-label="مسافت"><input class="num" id="runMin" inputmode="numeric" placeholder="دقیقه" aria-label="دقیقه"><button class="main" id="runAdd">ثبت</button></div><ul id="runs"></ul></section>
+</div>
+
+<div class="page" id="p-week" hidden>
+<section><h2><span class="ic b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span class="tt">برنامه هفته</span><small>هر هفته تکرار می‌شود</small></h2><div class="days" id="wdays"></div></section>
+<section><h2><span class="ic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/></svg></span><span class="tt"><span id="weekTitle"></span></span><small id="dayCount"></small></h2><div class="bar" id="dayProg"><i></i></div>
+<div class="add"><input id="taskIn" placeholder="چه کاری؟" aria-label="کار جدید" maxlength="80"><button class="main" id="taskAdd">اضافه</button></div>
+<div id="quick"></div><ul id="weekTasks"></ul></section>
+<section><h2><span class="ic o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg></span><span class="tt">پایان هفته</span><small id="weekLive"></small></h2><div class="bar" id="weekProg"><i></i></div><button class="main wide" id="endWeek">این هفته تمام شد</button><p class="hint">نمره هفته ذخیره می‌شود و فقط تیک‌ها برداشته می‌شوند. کارهایت می‌مانند.</p></section>
+<section><h2><span class="tt">تایمر تمرکز</span><small id="focusSum"></small></h2><div id="focusBox"></div></section>
+<section><h2><span class="tt">برنامه‌های آماده</span></h2><p class="hint">به روزِ انتخاب‌شده اضافه می‌شود.</p><div id="ready"></div></section>
+</div>
+
+<div class="page" id="p-goals" hidden>
+<section><h2><span class="ic o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.400 5 5.600.700-4 3.800 1 5.500-5-2.700-5 2.700 1-5.500-4-3.800 5.600-.700z"/></svg></span><span class="tt">هدف‌های ماه</span><small id="monthSum"></small></h2><div class="bar" id="monthBar"><i></i></div><select id="monthSel" aria-label="انتخاب ماه"></select><div class="add"><input id="aimIn" placeholder="هدفت را بنویس" aria-label="هدف ماه" maxlength="140"><button class="main" id="aimAdd">اضافه</button></div><ul id="aims"></ul></section>
+<section><h2><span class="ic b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg></span><span class="tt"><span id=yearTitle></span></span><small id="yearSum"></small></h2><div class="bar" id="yearBar"><i></i></div><div class="add"><input id="yearIn" placeholder="هدف امسال" aria-label="هدف سال" maxlength="140"><button class="main" id="yearAdd">اضافه</button></div><ul id="yearAims"></ul></section>
+</div>
+
+<div class="page" id="p-stats" hidden>
+<section><h2><span class="ic o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.400 5 5.600.700-4 3.800 1 5.500-5-2.700-5 2.700 1-5.500-4-3.800 5.600-.700z"/></svg></span><span class="tt">خلاصه این هفته</span></h2><div class="tiles">
+<div class="tg"><b id="sTasks">۰</b><span>کار انجام‌شده</span></div><div class="to"><b id="sCal">۰</b><span>میانگین کالری روزانه</span></div><div class="tb"><b id="sWater">۰</b><span>لیوان آب</span></div><div class="tk"><b id="sKm">۰</b><span>کیلومتر دویدن</span></div></div></section>
+<section><h2><span class="ic g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg></span><span class="tt">روند هفته</span></h2><div class="tabs" id="metrics"></div><div id="chart"></div></section>
+<section><h2><span class="ic b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.400 5 5.600.700-4 3.800 1 5.500-5-2.700-5 2.700 1-5.500-4-3.800 5.600-.700z"/></svg></span><span class="tt">نمره هفته‌ها</span><small id="scoreLabel"></small></h2><div id="weekChart"></div></section>
+<section><h2><span class="tt">گزارش این ماه</span></h2><div id="monthBox"></div></section>
+<section><h2><span class="tt">مدال‌ها</span><small id="medalSum"></small></h2><div id="medals"></div></section>
+<section class="procard"><h2>پلن اشتراک</h2><p id="proState">همه امکانات برنامه را باز کن</p><button type="button" class="wide" id="proOpen">دیدن پلن‌ها</button></section>
+</div>
+<p id="note" aria-live="polite">در حال بارگذاری</p>
+</main>
+<div id="adBox" hidden><div class="ad" role="dialog" aria-label="پلن اشتراک">
+<div class="hero2"><button type="button" id="adClose" aria-label="بستن">×</button><svg class="crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46L5 18l15 12 12-20 12 20 15-12-3 28z" fill="#ffd45e"/><rect x="9" y="50" width="46" height="6" rx="3" fill="#ffd45e"/><circle cx="32" cy="34" r="5" fill="#0b362a"/></svg><h2>پلن اشتراک</h2><p>ترازت را کامل کن</p></div>
+<ul><li>همه ۶۰۰ غذا و غذای دلخواه</li><li>کار و هدف بدون محدودیت</li><li>تایمر تمرکز، گزارش ماه و مدال‌ها</li></ul>
+<div class="price">۳ ماهه فقط <b>۹۹٬۰۰۰</b> تومان</div>
+<button type="button" class="wide gold" id="adGo">دیدن پلن‌ها</button><button type="button" class="plain wide" id="adLater">فعلاً نه</button></div></div>
+<div id="proBox" class="veil" hidden><div class="sheet pro" role="dialog" aria-label="پلن اشتراک">
+<div class="hero2"><button type="button" id="proClose" aria-label="بستن">×</button><svg class="crown" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46L5 18l15 12 12-20 12 20 15-12-3 28z" fill="#ffd45e"/><rect x="9" y="50" width="46" height="6" rx="3" fill="#ffd45e"/><circle cx="32" cy="34" r="5" fill="#0b362a"/></svg><h2>پلن اشتراک</h2><p>ترازت را کامل کن</p></div>
+<ul class="perks"><li><i>✓</i><span><b>همه غذاها</b><small>بیش از ۶۰۰ مورد، با غذای خارجی و دریایی</small></span></li><li><i>✓</i><span><b>غذای دلخواه</b><small>غذاهای خودت را ثبت و ذخیره کن</small></span></li><li><i>✓</i><span><b>برنامه نامحدود</b><small>کار و هدف بدون سقف</small></span></li><li><i>✓</i><span><b>تایمر تمرکز</b><small>برای درس و کار، با ثبت دقیقه‌ها</small></span></li><li><i>✓</i><span><b>برنامه‌های آماده</b><small>با یک لمس، برنامه درس یا ورزش</small></span></li><li><i>✓</i><span><b>گزارش و نمودارها</b><small>گزارش ماه، نمره هفته‌ها، نمودار کالری و آب</small></span></li><li><i>✓</i><span><b>تایمر دویدن</b><small>زمان دویدن خودکار ثبت می‌شود</small></span></li><li><i>✓</i><span><b>تکرار دیروز و مدال‌ها</b><small>ثبت سریع غذا و جایزه پیشرفت</small></span></li></ul>
+<div id="plans"></div>
+<button type="button" class="wide gold" id="proBuy">خرید به‌زودی فعال می‌شود</button>
+<p class="hint">هنوز پولی گرفته نمی‌شود. رایگان: غذاهای پرمصرف، آب، دویدن دستی، تا ۳ کار در روز، ۲ هدف ماه و ۱ هدف سال.</p></div></div>
+<div id="editBox" class="veil" hidden><div class="sheet" role="dialog" aria-label="ویرایش"><div class="grab"></div><h2 id="editTitle"></h2><div id="editFields" class="calc"></div>
+<div class="add"><button class="main wide" id="editSave" type="button">ذخیره تغییر</button><button id="editCancel" type="button">انصراف</button></div></div></div>
+<div id="goalBox" hidden><div class="sheet" role="dialog" aria-label="تنظیم هدف کالری">
+<div class="grab"></div><h2>هدف کالری روزانه <button class="soft" id="goalClose" type="button">بستن</button></h2>
+<h3>عدد را خودت بنویس</h3>
+<div class="add"><input id="goalIn" inputmode="numeric" aria-label="هدف کالری" placeholder="مثلاً ۲۰۰۰"><button class="main" id="goalSave">ذخیره</button></div>
+<div class="or"><span>یا برایت حساب کنم (از ۱۰ سال به بالا)</span></div>
+<div class="calc"><label>وزن (کیلو)<input id="weightIn" inputmode="numeric"></label><label>قد (سانتی‌متر)<input id="heightIn" inputmode="numeric"></label><label>سن<input id="ageIn" inputmode="numeric"></label><label>جنسیت<select id="sexIn"><option value="m">مرد</option><option value="f">زن</option></select></label>
+<label class="full">چقدر تحرک داری؟<select id="actIn"><option value="1.2">کم‌تحرک</option><option value="1.375">کمی فعال (۱ تا ۳ روز ورزش)</option><option value="1.55">فعال (۳ تا ۵ روز ورزش)</option><option value="1.725">خیلی فعال</option></select></label><button id="calcBtn" class="main">حساب کن و بگذار هدف</button></div>
+<p class="hint">زیر ۱۸ سال، عدد به‌دست‌آمده برای رشد و سلامت بدن است، نه رژیم لاغری. برای رژیم حتماً با پزشک یا متخصص تغذیه و خانواده‌ات مشورت کن.</p>
+</div></div>
+<nav><div id="tabs" role="tablist"><div id="slider"></div>
+<button role="tab" data-v="today"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>امروز</button>
+<button role="tab" data-v="week"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>برنامه هفته</button>
+<button role="tab" data-v="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg>اهدافم</button>
+<button role="tab" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></svg>عملکرد</button>
+</div></nav>
+<script>
+const $=id=>document.getElementById(id);
+const NF={},fa=(n,d=0)=>(NF[d]||(NF[d]=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:d}))).format(n);
+const latin=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/]/g,'.').replace(/[,٬\s]/g,'');
+const whole=s=>{const t=latin(s);return /^\d{1,5}$/.test(t)?+t:NaN;};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>`d-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const persian=(d,o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d);
+const DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'],SHORT=['ش','ی','د','س','چ','پ','ج'];
+const wd=d=>(d.getDay()+1)%7;                       // the week starts on Saturday
+const MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+// approximate calories for one usual serving: name, serving, kcal. home recipes differ, mostly by how much oil they use
+const FOOD_GROUPS={
+'نان و صبحانه':`سنگک (نان)|یک کف دست، ۳۰ گرم|80
+سنگک کنجدی (نان)|یک کف دست|95
+بربری (نان)|یک کف دست، ۳۰ گرم|85
+لواش (نان)|یک کف دست دو لایه، ۳۰ گرم|80
+تافتون (نان)|یک کف دست، ۳۰ گرم|80
+نان تست|یک برش|75
+نان جو|یک کف دست|70
+تخم‌مرغ آب‌پز|یک عدد|75
+تخم‌مرغ نیمرو|یک عدد با کمی روغن|110
+املت گوجه|یک بشقاب، دو تخم‌مرغ|280
+پنیر سفید|۳۰ گرم، یک قوطی کبریت|75
+پنیر خامه‌ای|یک قاشق غذاخوری|50
+کره|یک قاشق چای‌خوری|36
+خامه|یک قاشق غذاخوری|50
+سرشیر|یک قاشق غذاخوری|65
+عسل|یک قاشق غذاخوری|64
+مربا|یک قاشق غذاخوری|55
+ارده|یک قاشق غذاخوری|90
+شیره انگور|یک قاشق غذاخوری|60
+حلیم|یک کاسه|350
+عدسی|یک کاسه|220
+خوراک لوبیا|یک کاسه|250
+فرنی|یک کاسه|230
+کله‌پاچه|یک پرس متوسط|600
+سوسیس تخم‌مرغ|یک بشقاب|380
+نان خشک|یک تکه کف دست|75
+نان روغنی|یک عدد|250
+نان شیرمال|یک عدد متوسط|300
+نان سوخاری|دو عدد|80
+نان سبوس‌دار|یک کف دست|70
+نان ساندویچی|یک عدد|220
+نان همبرگر|یک عدد|180
+نان پیتا|یک عدد|165
+کروسان|یک عدد|270
+پنکیک|دو عدد|200
+املت سبزیجات|یک بشقاب|250
+املت قارچ|یک بشقاب|270
+نرگسی اسفناج|یک بشقاب|260
+سفیده تخم‌مرغ|یک عدد|17
+زرده تخم‌مرغ|یک عدد|55
+تخم بلدرچین|یک عدد|14
+پنیر فتا|۳۰ گرم|80
+پنیر گودا|یک برش، ۲۰ گرم|75
+پنیر پیتزا|۳۰ گرم|90
+پنیر لبنه|یک قاشق غذاخوری|45
+کره بادام‌زمینی|یک قاشق غذاخوری|95
+شکلات صبحانه|یک قاشق غذاخوری|100
+حلواارده|۳۰ گرم|165
+ارده شیره|یک قاشق از هرکدام|150
+شیره خرما|یک قاشق غذاخوری|60
+قیماق|یک قاشق غذاخوری|65
+کورن‌فلکس با شیر|یک کاسه|230
+اوتمیل با شیر|یک کاسه|280
+گرانولا|۳۰ گرم|140
+لوبیا چیتی پخته صبحانه|یک کاسه|260`,
+'برنج و پلو':`برنج سفید پخته|یک کفگیر، ۱۰۰ گرم|150
+چلو سفید|یک بشقاب، ۲۵۰ گرم|375
+ته‌دیگ برنج|یک تکه کف دست|180
+ته‌دیگ سیب‌زمینی|سه حلقه|150
+زرشک‌پلو با مرغ|یک پرس|650
+عدس‌پلو|یک بشقاب|500
+لوبیاپلو|یک بشقاب|520
+باقالی‌پلو با گوشت|یک پرس|750
+باقالی‌پلو با مرغ|یک پرس|650
+سبزی‌پلو با ماهی|یک پرس|650
+آلبالوپلو|یک بشقاب|550
+شیرین‌پلو|یک بشقاب|600
+کلم‌پلو شیرازی|یک بشقاب|450
+استانبولی‌پلو|یک بشقاب|450
+ته‌چین مرغ|یک برش بزرگ|550
+دم‌پختک|یک بشقاب|400
+قیمه‌نثار|یک پرس|700
+مرصع‌پلو|یک بشقاب|600
+برنج قهوه‌ای پخته|۱۰۰ گرم|120
+کته|یک بشقاب|420
+شوید‌پلو|یک بشقاب|400
+شویدباقالی‌پلو|یک بشقاب|450
+هویج‌پلو|یک بشقاب|480
+رشته‌پلو|یک بشقاب|500
+ماش‌پلو|یک بشقاب|470
+نخودپلو|یک بشقاب|460
+گوجه‌پلو|یک بشقاب|430
+کشمش‌پلو|یک بشقاب|530
+آلبالوپلو با مرغ|یک پرس|750
+زرشک‌پلو (بدون مرغ)|یک بشقاب|420
+ته‌چین گوشت|یک برش بزرگ|600
+ته‌چین سبزیجات|یک برش|400
+چلو گوشت|یک پرس|900
+چلو مرغ|یک پرس|700
+برنج سرخ‌شده چینی|یک بشقاب|500
+بریانی هندی|یک پرس|650`,
+'خورش':`قورمه‌سبزی (فقط خورش)|یک کاسه، ۲۰۰ گرم|360
+قورمه‌سبزی با برنج|یک پرس|700
+قیمه سیب‌زمینی (فقط خورش)|یک کاسه، ۲۰۰ گرم|370
+قیمه با برنج|یک پرس|750
+قیمه بادمجان (فقط خورش)|یک کاسه، ۲۰۰ گرم|300
+فسنجان (فقط خورش)|یک کاسه، ۲۰۰ گرم|520
+فسنجان با برنج|یک پرس|900
+خورش بادمجان|یک کاسه، ۲۰۰ گرم|250
+خورش کرفس|یک کاسه، ۲۰۰ گرم|300
+خورش آلو اسفناج|یک کاسه، ۲۰۰ گرم|270
+خورش کدو|یک کاسه، ۲۰۰ گرم|240
+خورش بامیه|یک کاسه، ۲۰۰ گرم|260
+خورش قارچ و مرغ|یک کاسه، ۲۰۰ گرم|280
+مرغ پخته با سس|یک ران یا سینه|300
+قلیه ماهی|یک کاسه|300
+خورش هویج|یک کاسه|260
+خورش ریواس|یک کاسه|290
+خورش به|یک کاسه|300
+خورش سیب|یک کاسه|290
+خورش لوبیا سبز|یک کاسه|260
+خورش مسما بادمجان|یک کاسه|280
+خورش مسما کدو|یک کاسه|250
+خورش مرغ ترش|یک کاسه|320
+خورش چغاله|یک کاسه|270
+خورش کنگر|یک کاسه|260
+خورش گوشت و قارچ|یک کاسه|330
+آلومسما|یک کاسه|330
+قلیه میگو|یک کاسه|280
+باقلاقاتق|یک کاسه|300
+واویشکا|یک پرس|300
+خوراک مرغ|یک پرس|320
+خوراک گوشت|یک پرس|400
+خوراک زبان|۱۰۰ گرم|280
+خوراک قارچ|یک بشقاب|180
+خوراک بادمجان|یک بشقاب|220`,
+'کباب و گوشت':`کباب کوبیده|یک سیخ|250
+چلوکباب کوبیده|یک پرس، دو سیخ|950
+جوجه‌کباب|یک سیخ|270
+چلو جوجه‌کباب|یک پرس|750
+کباب برگ|یک سیخ|300
+چلو کباب برگ|یک پرس|800
+کباب سلطانی|یک پرس با برنج|1100
+چنجه|یک سیخ|350
+کباب بختیاری|یک سیخ|320
+کباب تابه‌ای|دو تکه|350
+سینه مرغ پخته|۱۰۰ گرم|165
+ران مرغ پخته|۱۰۰ گرم|210
+گوشت قرمز پخته|۱۰۰ گرم|250
+ماهی کبابی|۱۰۰ گرم|170
+ماهی سرخ‌شده|۱۰۰ گرم|230
+تن ماهی|نصف قوطی|170
+میگو سرخ‌شده|۱۰۰ گرم|240
+جگر کبابی|یک سیخ|90
+کباب لقمه|یک سیخ|220
+کباب ترش|یک سیخ|330
+کباب شیشلیک|سه تکه|500
+کباب کتف و بال|یک سیخ|350
+کباب مرغ کوبیده|یک سیخ|180
+کباب ماهی|یک سیخ|220
+اکبرجوجه|یک پرس با برنج|1000
+بریانی اصفهان|یک پرس با نان|700
+مرغ سوخاری|یک تکه|290
+مرغ سرخ‌کرده|یک ران|350
+مرغ شکم‌پر|یک پرس|450
+بال مرغ|یک عدد|100
+بوقلمون پخته|۱۰۰ گرم|150
+گوشت چرخ‌کرده پخته|۱۰۰ گرم|260
+ماهیچه پخته|۱۰۰ گرم|220
+گوشت گوسفند پخته|۱۰۰ گرم|290
+قلوه|۱۰۰ گرم|160
+سنگدان مرغ|۱۰۰ گرم|154
+دل|۱۰۰ گرم|165
+سیرابی پخته|۱۰۰ گرم|100
+ماهی قزل‌آلا|۱۰۰ گرم|170
+ماهی سالمون|۱۰۰ گرم|208
+ماهی سفید|۱۰۰ گرم|170
+ماهی شیر|۱۰۰ گرم|160
+ماهی حلوا|۱۰۰ گرم|190
+ماهی کیلکا|۱۰۰ گرم|200
+ماهی دودی|۱۰۰ گرم|190
+میگو آب‌پز|۱۰۰ گرم|100
+سوسیس|یک عدد متوسط|150
+کالباس|دو ورق|100`,
+'غذاهای دیگر':`آبگوشت|یک پرس با گوشت کوبیده|550
+کوکو سبزی|یک برش|180
+کوکو سیب‌زمینی|دو عدد|250
+کوکو بادمجان|یک برش|200
+کتلت|یک عدد|150
+شامی|یک عدد|140
+کوفته تبریزی|یک عدد متوسط|400
+دلمه برگ مو|پنج عدد|250
+دلمه فلفل|یک عدد|220
+میرزاقاسمی|یک کاسه|250
+کشک بادمجان|یک کاسه|300
+حلیم بادمجان|یک کاسه|320
+ماکارونی|یک بشقاب|500
+لازانیا|یک برش|400
+ناگت مرغ|پنج عدد|270
+سیب‌زمینی سرخ‌کرده|یک پرس متوسط|365
+پیتزا|یک برش|285
+همبرگر|یک عدد|500
+ساندویچ کالباس|یک عدد|450
+ساندویچ فلافل|یک عدد|500
+فلافل|یک عدد|60
+سمبوسه|یک عدد|250
+پیراشکی گوشت|یک عدد|330
+شاورما|یک ساندویچ|550
+بیف استروگانف|یک پرس|550
+شنیسل مرغ|یک تکه|350
+فیله سوخاری|سه تکه|420
+کوفته قلقلی|پنج عدد|200
+کوفته برنجی|یک عدد|300
+نرگسی کوفته|یک عدد|320
+کله‌جوش|یک کاسه|300
+اشکنه|یک کاسه|200
+کال‌جوش|یک کاسه|280
+یتیمچه|یک بشقاب|180
+بورانی اسفناج|یک کاسه|140
+بورانی بادمجان|یک کاسه|160
+کوکو سیب‌زمینی گوشتی|دو عدد|320
+کوکو مرغ|دو عدد|280
+کدو سرخ‌شده|۱۰۰ گرم|150
+بادمجان سرخ‌شده|۱۰۰ گرم|200
+سیب‌زمینی آب‌پز|یک عدد متوسط|130
+سیب‌زمینی تنوری|یک عدد متوسط|160
+پوره سیب‌زمینی|یک کاسه|230
+پاستا آلفردو|یک بشقاب|700
+اسپاگتی بلونز|یک بشقاب|550
+پاستا پنه|یک بشقاب|500
+نودل آماده|یک بسته|380
+پیتزا مخصوص کامل|یک عدد متوسط|1600
+پیتزا مخلوط|یک برش|300
+پیتزا سبزیجات|یک برش|230
+چیزبرگر|یک عدد|600
+دبل‌برگر|یک عدد|800
+ساندویچ مرغ|یک عدد|450
+ساندویچ همبر خانگی|یک عدد|420
+ساندویچ ژامبون|یک عدد|400
+ساندویچ تن ماهی|یک عدد|380
+ساندویچ بندری|یک عدد|550
+ساندویچ مغز|یک عدد|500
+ساندویچ زبان|یک عدد|480
+ساندویچ کتلت|یک عدد|450
+هات‌داگ|یک عدد|350
+تاکو|یک عدد|220
+لقمه نان و پنیر و سبزی|یک لقمه|180
+سوشی|شش تکه|280
+دیزی سنگی|یک دیزی کامل با نان|900`,
+'آش و سوپ':`آش رشته|یک کاسه|350
+آش جو|یک کاسه|230
+آش دوغ|یک کاسه|200
+آش شله‌قلمکار|یک کاسه|300
+آش انار|یک کاسه|260
+آش ماست|یک کاسه|220
+سوپ جو|یک کاسه|180
+سوپ مرغ و سبزیجات|یک کاسه|150
+سوپ ورمیشل|یک کاسه|140
+سوپ قارچ با شیر|یک کاسه|220
+سوپ عدس|یک کاسه|180
+آش سبزی|یک کاسه|240
+آش ترخینه|یک کاسه|260
+آش گوجه|یک کاسه|230
+آش کشک|یک کاسه|300
+آش عباسعلی|یک کاسه|320
+آش شلغم|یک کاسه|180
+آش آلو|یک کاسه|250
+آش زرشک|یک کاسه|230
+سوپ گوجه|یک کاسه|110
+سوپ سبزیجات|یک کاسه|90
+سوپ کدو حلوایی|یک کاسه|140
+سوپ شیر و مرغ|یک کاسه|220
+سوپ بلغور|یک کاسه|170
+سوپ سفید|یک کاسه|210
+سوپ ماهیچه|یک کاسه|250
+عدسی با قارچ|یک کاسه|240
+آبگوشت مرغ|یک کاسه|250`,
+'سبزیجات':`گوجه‌فرنگی|یک عدد متوسط|22
+خیار سبز|یک عدد متوسط|15
+کاهو|یک کاسه|10
+کلم سفید|۱۰۰ گرم|25
+کلم قرمز|۱۰۰ گرم|31
+گل‌کلم|۱۰۰ گرم|25
+کلم بروکلی|۱۰۰ گرم|34
+کلم قمری|۱۰۰ گرم|27
+هویج|یک عدد متوسط|30
+پیاز|یک عدد متوسط|44
+پیازچه|۱۰۰ گرم|32
+سیر|یک حبه|4
+فلفل دلمه‌ای|یک عدد|30
+فلفل سبز تند|یک عدد|6
+بادمجان خام|۱۰۰ گرم|25
+کدو سبز|۱۰۰ گرم|17
+کدو حلوایی پخته|۱۰۰ گرم|26
+اسفناج|۱۰۰ گرم|23
+کرفس|۱۰۰ گرم|16
+قارچ|۱۰۰ گرم|22
+لبو|۱۰۰ گرم|44
+شلغم پخته|۱۰۰ گرم|22
+چغندر|۱۰۰ گرم|43
+تربچه|پنج عدد|8
+ترب سفید|۱۰۰ گرم|18
+ریحان|یک مشت|7
+نعناع|یک مشت|12
+جعفری|یک مشت|11
+گشنیز|یک مشت|7
+تره|یک مشت|15
+شوید|یک مشت|13
+شاهی|یک مشت|10
+مرزه|یک مشت|12
+ریواس|۱۰۰ گرم|21
+کنگر پخته|۱۰۰ گرم|47
+مارچوبه|۱۰۰ گرم|20
+آرتیشو|یک عدد|60
+بامیه|۱۰۰ گرم|33
+لوبیا سبز|۱۰۰ گرم|31
+نخودفرنگی|۱۰۰ گرم|80
+ذرت|یک بلال|100
+ذرت مکزیکی|یک لیوان|300
+باقالی پخته|یک کاسه|180
+سبزیجات بخارپز|یک کاسه|80`,
+'حبوبات و غلات':`عدس پخته|۱۰۰ گرم|116
+لوبیا قرمز پخته|۱۰۰ گرم|127
+لوبیا چیتی پخته|۱۰۰ گرم|140
+لوبیا سفید پخته|۱۰۰ گرم|139
+نخود پخته|۱۰۰ گرم|164
+لپه پخته|۱۰۰ گرم|120
+ماش پخته|۱۰۰ گرم|105
+سویا پخته|۱۰۰ گرم|170
+ماکارونی پخته ساده|۱۰۰ گرم|158
+بلغور پخته|۱۰۰ گرم|83
+کینوا پخته|۱۰۰ گرم|120
+جو پخته|۱۰۰ گرم|123
+جو دوسر خشک|سه قاشق غذاخوری|115
+آرد گندم|یک قاشق غذاخوری|36`,
+'میوه و آجیل':`سیب|یک عدد متوسط|95
+موز|یک عدد متوسط|105
+پرتقال|یک عدد|62
+نارنگی|یک عدد|45
+انار|یک عدد متوسط|140
+انگور|یک خوشه کوچک، ۱۵۰ گرم|100
+هندوانه|یک قاچ، ۳۰۰ گرم|90
+خربزه|یک قاچ، ۲۰۰ گرم|70
+طالبی|یک قاچ، ۲۰۰ گرم|68
+کیوی|یک عدد|45
+هلو|یک عدد|60
+زردآلو|سه عدد|50
+گیلاس|ده عدد|50
+توت‌فرنگی|یک کاسه|50
+خرمالو|یک عدد|120
+خرما|یک عدد|25
+سنجد|ده عدد|60
+کشمش|یک قاشق غذاخوری|45
+انجیر خشک|دو عدد|95
+گردو|دو عدد کامل|55
+بادام|ده عدد|70
+پسته|بیست عدد|80
+فندق|ده عدد|90
+تخمه آفتابگردان|۳۰ گرم مغز|170
+آجیل مخلوط|یک مشت، ۳۰ گرم|180
+چیپس|یک بسته کوچک، ۶۰ گرم|320
+پفک|یک بسته کوچک، ۶۰ گرم|320
+گلابی|یک عدد|100
+لیموشیرین|یک عدد|40
+لیموترش|یک عدد|17
+گریپ‌فروت|نصف|52
+آلو|دو عدد|60
+آلبالو|یک کاسه|75
+شلیل|یک عدد|60
+شفتالو|یک عدد|55
+گوجه‌سبز|ده عدد|45
+چغاله بادام|۱۰۰ گرم|70
+توت سفید|یک کاسه|60
+شاه‌توت|یک کاسه|60
+تمشک|یک کاسه|65
+بلوبری|یک کاسه|85
+آناناس|۱۰۰ گرم|50
+انبه|یک عدد|200
+نارگیل تازه|۳۰ گرم|105
+آووکادو|نصف|160
+ازگیل|دو عدد|50
+به|یک عدد|80
+انجیر تازه|دو عدد|75
+پاپایا|۱۰۰ گرم|43
+برگه زردآلو|پنج عدد|80
+توت خشک|۳۰ گرم|100
+آلو خشک|سه عدد|70
+مویز|یک قاشق غذاخوری|45
+خرمای مضافتی|یک عدد|30
+رطب|یک عدد|30
+بادام‌زمینی|۳۰ گرم|170
+بادام هندی|ده عدد|90
+تخمه کدو|۳۰ گرم مغز|160
+تخمه ژاپنی|۳۰ گرم مغز|165
+نخودچی|۳۰ گرم|120
+توت و مغز|یک مشت|140
+کنجد|یک قاشق غذاخوری|52
+تخم شربتی|یک قاشق غذاخوری|55
+پاپ‌کورن|یک کاسه|120
+کرانچی|یک بسته کوچک|300`,
+'لبنیات و کنار غذا':`شیر کم‌چرب|یک لیوان|110
+شیر پرچرب|یک لیوان|150
+شیرکاکائو|یک لیوان|200
+ماست کم‌چرب|یک کاسه کوچک|90
+ماست پرچرب|یک کاسه کوچک|130
+ماست و خیار|یک کاسه کوچک|100
+ماست موسیر|یک کاسه کوچک|130
+دوغ|یک لیوان|60
+کشک|یک قاشق غذاخوری|30
+سالاد شیرازی|یک کاسه|60
+سالاد فصل بدون سس|یک کاسه|50
+سالاد الویه|یک کاسه|400
+سس مایونز|یک قاشق غذاخوری|95
+ترشی|دو قاشق غذاخوری|15
+زیتون|پنج عدد|30
+زیتون پرورده|دو قاشق غذاخوری|90
+سبزی خوردن|یک بشقاب کوچک|20
+روغن|یک قاشق غذاخوری|120
+شیر بدون لاکتوز|یک لیوان|110
+شیر عسل|یک لیوان|190
+شیر خرما|یک لیوان|230
+شیر سویا|یک لیوان|100
+شیر بادام|یک لیوان|60
+ماست یونانی|یک کاسه کوچک|120
+ماست چکیده|یک کاسه کوچک|150
+ماست میوه‌ای|یک عدد|130
+کفیر|یک لیوان|100
+قره‌قوروت|یک تکه کوچک|30
+سالاد سزار|یک کاسه|450
+سالاد یونانی|یک کاسه|250
+سالاد ماکارونی|یک کاسه|350
+سالاد کلم|یک کاسه|150
+سالاد تن ماهی|یک کاسه|300
+سالاد مرغ|یک کاسه|320
+سس کچاپ|یک قاشق غذاخوری|17
+سس خردل|یک قاشق چای‌خوری|5
+سس فرانسوی|یک قاشق غذاخوری|70
+سس سالاد کم‌چرب|یک قاشق غذاخوری|30
+رب گوجه|یک قاشق غذاخوری|15
+رب انار|یک قاشق غذاخوری|45
+آبلیمو|یک قاشق غذاخوری|4
+سرکه|یک قاشق غذاخوری|3
+روغن زیتون|یک قاشق غذاخوری|120
+خیارشور|یک عدد|5
+شور مخلوط|یک کاسه کوچک|15
+سیر ترشی|دو حبه|10`,
+'دسر و شیرینی':`شله‌زرد|یک کاسه کوچک|270
+حلوا|یک قاشق غذاخوری|100
+شیربرنج|یک کاسه|240
+کاچی|یک کاسه کوچک|300
+رنگینک|یک تکه|200
+مسقطی|یک تکه|120
+سوهان|یک تکه|80
+گز|یک عدد|70
+باقلوا|یک تکه|120
+زولبیا|یک عدد|150
+بامیه شیرین|دو عدد|130
+شیرینی خشک|دو عدد|110
+شیرینی تر (خامه‌ای)|یک عدد|250
+کیک ساده|یک برش|250
+کیک خامه‌ای|یک برش|380
+کلوچه|یک عدد|220
+بیسکویت|سه عدد|140
+بستنی وانیلی|دو اسکوپ|270
+بستنی سنتی زعفرانی|دو اسکوپ|320
+فالوده شیرازی|یک کاسه|220
+ژله|یک کاسه کوچک|100
+کرم‌کارامل|یک عدد|180
+شکلات تخته‌ای|۳۰ گرم|160
+دنت|یک عدد|130
+حلوای زعفرانی|یک تکه|200
+حلوای هویج|یک تکه|180
+ترحلوا|یک کاسه کوچک|250
+سمنو|دو قاشق غذاخوری|90
+خاگینه|یک بشقاب|350
+شیرین‌جات عید (نخودچی)|سه عدد|100
+نان برنجی|دو عدد|110
+کلمپه|یک عدد|160
+قطاب|یک عدد|110
+لوز|یک تکه|90
+پشمک|۳۰ گرم|140
+نبات|یک تکه کوچک|40
+قند|یک حبه|16
+شکر|یک قاشق چای‌خوری|16
+آب‌نبات|یک عدد|25
+شکلات تلخ|۳۰ گرم|170
+ویفر|دو عدد|130
+کاپ‌کیک|یک عدد|230
+کیک یزدی|یک عدد|180
+دونات|یک عدد|270
+چیزکیک|یک برش|400
+تیرامیسو|یک کاسه کوچک|350
+پای سیب|یک برش|300
+نان خامه‌ای|یک عدد|150
+پیراشکی شیرین|یک عدد|320
+گوش‌فیل|دو عدد|180
+بستنی شکلاتی|دو اسکوپ|300
+بستنی میوه‌ای|دو اسکوپ|220
+بستنی چوبی|یک عدد|180
+بستنی قیفی|یک عدد|250
+ماست یخ‌زده|دو اسکوپ|200
+پودینگ|یک کاسه|200
+سوفله|یک عدد|300
+مارشمالو|سه عدد|70
+لواشک|یک تکه کوچک|70
+آلوچه|۳۰ گرم|60
+برشتوک|۳۰ گرم|150`,
+'نوشیدنی':`چای تلخ|یک استکان|2
+چای با دو قند|یک استکان|40
+قهوه تلخ|یک فنجان|5
+نسکافه سه در یک|یک لیوان|80
+آب‌میوه|یک لیوان|115
+آب‌هویج|یک لیوان|95
+آب‌هویج بستنی|یک لیوان|350
+شربت|یک لیوان|120
+شیرموز|یک لیوان|250
+معجون|یک لیوان|600
+نوشابه|یک قوطی|140
+ماءالشعیر|یک قوطی|130
+دلستر رژیمی|یک قوطی|5
+آب|یک لیوان|0
+چای سبز|یک فنجان|2
+چای با یک قند|یک استکان|20
+چای با خرما|یک استکان و دو خرما|52
+چای نبات|یک استکان|45
+دمنوش گیاهی|یک فنجان|2
+اسپرسو|یک شات|3
+آمریکانو|یک لیوان|10
+کاپوچینو|یک فنجان|90
+لاته|یک لیوان|150
+موکا|یک لیوان|250
+قهوه ترک|یک فنجان|10
+فراپه|یک لیوان|350
+هات‌چاکلت|یک فنجان|200
+کاکائو با شیر|یک لیوان|190
+آب‌پرتقال|یک لیوان|110
+آب‌سیب|یک لیوان|115
+آب‌انار|یک لیوان|135
+آب طالبی|یک لیوان|100
+آب هندوانه|یک لیوان|75
+لیموناد|یک لیوان|120
+شربت سکنجبین|یک لیوان|130
+شربت آلبالو|یک لیوان|140
+شربت خاکشیر|یک لیوان|90
+عرق نعناع|یک لیوان|2
+اسموتی میوه|یک لیوان|220
+شیر توت‌فرنگی|یک لیوان|230
+شیر پسته|یک لیوان|320
+میلک‌شیک|یک لیوان|450
+بستنی قهوه (آفوگاتو)|یک فنجان|180
+نوشابه رژیمی|یک قوطی|1
+نوشابه بزرگ|۵۰۰ میلی‌لیتر|210
+انرژی‌زا|یک قوطی|115
+نوشیدنی ورزشی|۵۰۰ میلی‌لیتر|125
+آب‌معدنی طعم‌دار|یک بطری|60`,
+'غذای خارجی':`استیک گوشت|۲۰۰ گرم|500
+استیک مرغ|۲۰۰ گرم|330
+پاستا کربونارا|یک بشقاب|650
+راویولی|یک بشقاب|450
+ریزوتو|یک بشقاب|500
+لازانیا سبزیجات|یک برش|320
+بوریتو|یک عدد|550
+کسادیا|یک عدد|480
+ناچو با پنیر|یک بشقاب|550
+فاهیتا مرغ|یک پرس|450
+رامن ژاپنی|یک کاسه|480
+پد تای|یک بشقاب|600
+چاومین|یک بشقاب|550
+دیم‌سام|شش عدد|300
+اسپرینگ رول|دو عدد|200
+کاری مرغ هندی|یک کاسه|420
+نان نان|یک عدد|260
+حمص|۱۰۰ گرم|170
+متبل|۱۰۰ گرم|140
+تبوله|یک کاسه|180
+دونر کباب|یک ساندویچ|600
+کباب آدانا|یک سیخ|350
+لاهماجون|یک عدد|300
+پیده گوشت|یک عدد|650
+موساکا|یک برش|400
+پائیا|یک بشقاب|550
+فیش اند چیپس|یک پرس|850
+بال سوخاری تند|شش عدد|550
+حلقه پیاز سوخاری|یک پرس متوسط|400
+وافل|یک عدد|310
+پنکیک با شربت|سه عدد|520
+کرپ شکلاتی|یک عدد|400
+براونی|یک تکه|240
+کوکی شکلاتی|یک عدد|160
+ماکارون فرانسوی|یک عدد|90
+تارت میوه|یک برش|300
+پانا کوتا|یک کاسه کوچک|300`,
+'غذای دریایی':`میگو کبابی|۱۰۰ گرم|120
+میگو سوخاری|۱۰۰ گرم|280
+ماهی تن تازه|۱۰۰ گرم|144
+ماهی هامور|۱۰۰ گرم|118
+ماهی شوریده|۱۰۰ گرم|130
+ماهی سنگسر|۱۰۰ گرم|130
+ماهی قباد|۱۰۰ گرم|160
+ماهی کپور|۱۰۰ گرم|162
+ماهی خاویاری|۱۰۰ گرم|135
+ماهی ساردین|۱۰۰ گرم|208
+ماهی ماکرل|۱۰۰ گرم|260
+ماهی تیلاپیا|۱۰۰ گرم|128
+ماهی کاد|۱۰۰ گرم|105
+خرچنگ پخته|۱۰۰ گرم|97
+لابستر پخته|۱۰۰ گرم|90
+ماهی مرکب کبابی|۱۰۰ گرم|140
+کالاماری سوخاری|۱۰۰ گرم|220
+صدف پخته|۱۰۰ گرم|170
+اختاپوس پخته|۱۰۰ گرم|164
+خاویار|یک قاشق غذاخوری|42
+اشپل ماهی|۳۰ گرم|60
+سمبوسه میگو|یک عدد|220
+برگر ماهی|یک عدد|420
+فیله ماهی سوخاری|یک تکه|260`};
+const FOODS=Object.entries(FOOD_GROUPS).flatMap(([g,t])=>t.split('\n').map(l=>{const [n,u,c]=l.split('|');return {n,u,c:+c,g};}));
+// weight of one serving, where the serving text does not already say it (grams, or millilitres for drinks); typical, not exact
+const WEIGHT={};
+`30:سنگک کنجدی (نان),نان تست,نان جو,نان خشک,نان سبوس‌دار,کالباس
+50:تخم‌مرغ آب‌پز,تخم‌مرغ نیمرو,نان سوخاری,فلافل,زولبیا,بامیه شیرین,قطاب,لوز,کیوی
+33:سفیده تخم‌مرغ
+17:زرده تخم‌مرغ,تخم بلدرچین,فلفل سبز تند,بادام,پسته,بادام هندی,فندق,لیموترش
+80:نان روغنی,نان شیرمال,نان همبرگر,دلمه برگ مو,سوسیس
+100:نان ساندویچی,پنکیک,جگر کبابی,کتلت,خیار سبز,پیاز,تن ماهی,انجیر تازه,کلمپه,کیک ساده,بیسکویت
+60:نان پیتا,کروسان,شامی,کیک یزدی,دونات,بستنی چوبی,نان خامه‌ای,کاپ‌کیک,کلوچه
+120:کیک خامه‌ای,ته‌دیگ برنج,ته‌دیگ سیب‌زمینی,کباب کوبیده,کباب لقمه,کباب مرغ کوبیده,کوکو بادمجان,کوکو سبزی,سمبوسه,پیراشکی گوشت,پیراشکی شیرین,گوش‌فیل,گوجه‌فرنگی,فلفل دلمه‌ای,زیتون
+300:ته‌چین مرغ,ته‌چین گوشت,ته‌چین سبزیجات,لازانیا,ساندویچ فلافل,ساندویچ تن ماهی,انار,انبه
+200:مرغ پخته با سس,کباب برگ,چنجه,کباب بختیاری,کباب ترش,کباب ماهی,کباب تابه‌ای,کباب شیشلیک,کباب کتف و بال,جوجه‌کباب,مرغ سرخ‌کرده,کوکو سیب‌زمینی,کوکو سیب‌زمینی گوشتی,کوکو مرغ,کوفته تبریزی,دلمه فلفل,نرگسی کوفته,کوفته برنجی,کوفته قلقلی,تاکو,شیرینی تر (خامه‌ای),نان برنجی,به
+150:مرغ سوخاری,شنیسل مرغ,فیله سوخاری,کباب سلطانی,ناگت مرغ,پیتزا مخلوط,پیتزا سبزیجات,سیب‌زمینی آب‌پز,سیب‌زمینی تنوری,لقمه نان و پنیر و سبزی,پرتقال,سیب,گلابی,هلو,شلیل,شفتالو,خرمالو,گریپ‌فروت,کرم‌کارامل,دنت,چیزکیک,پای سیب,بستنی وانیلی,بستنی سنتی زعفرانی,بستنی شکلاتی,بستنی میوه‌ای,بستنی قیفی,ماست یخ‌زده,سوفله,ماست میوه‌ای
+250:همبرگر,ساندویچ کالباس,ساندویچ مرغ,ساندویچ ژامبون,ساندویچ همبر خانگی,ساندویچ مغز,ساندویچ زبان,ساندویچ کتلت,هات‌داگ,ساندویچ بندری,شاورما,چیزبرگر,دبل‌برگر,ذرت,سوشی,کباب سلطانی مخصوص
+40:بال مرغ,ترب,خرمای مضافتی,رطب,گردو,سنجد,تربچه,ازگیل,شیرینی خشک,شیرینی عید,ویفر,کرانچی
+110:پیتزا
+80:هویج,زردآلو,گیلاس,لیموشیرین,آلو,گوجه‌سبز,نارنگی
+110:موز,آووکادو
+600:پیتزا مخصوص کامل
+900:دیزی سنگی
+75:نودل آماده,شیرین‌جات عید (نخودچی)
+5:سیر,خیارشور,آب‌نبات,قند,نبات,سیر ترشی,مارشمالو
+10:خرما,قره‌قوروت,لواشک,انجیر خشک,برگه زردآلو,آلو خشک
+30:ریحان,نعناع,جعفری,گشنیز,تره,شوید,شاهی,مرزه,توت و مغز,گز,سوهان,مسقطی,باقلوا
+100:آرتیشو,رنگینک,حلوای زعفرانی,حلوای هویج
+330:نوشابه,ماءالشعیر,دلستر رژیمی,نوشابه رژیمی
+250:انرژی‌زا
+500:آب‌معدنی طعم‌دار
+30:اسپرسو`.split('\n').forEach(l=>{const [w,names]=l.split(':');names.split(',').forEach(n=>WEIGHT[n]=+w);});
+const faNum=t=>Number(t.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+`8:گردو
+12:بادام
+14:پسته,فندق
+16:بادام هندی,سوهان
+20:سنجد,نان سوخاری,فلافل,زیتون
+38:انجیر خشک
+35:برگه زردآلو,زولبیا,بامیه شیرین
+28:آلو خشک,باقلوا
+15:خرمای مضافتی,رطب
+4:قند
+6:آب‌نبات
+10:نبات
+21:مارشمالو
+25:لواشک
+18:گز
+3:سیر
+8:سیر ترشی
+30:خیارشور,بیسکویت
+40:مسقطی,کلمپه,گوش‌فیل
+24:نان برنجی
+22:قطاب,لوز,شیرین‌جات عید (نخودچی)
+80:شیرینی تر (خامه‌ای)
+50:حلوای زعفرانی
+60:جگر کبابی,حلوای هویج,رنگینک,ته‌دیگ برنج,کرانچی
+70:ته‌دیگ سیب‌زمینی,کتلت
+90:کوکو سبزی
+100:کوکو بادمجان,ناگت مرغ,کوفته قلقلی,ذرت
+140:کوکو سیب‌زمینی
+150:دلمه برگ مو
+250:کوفته تبریزی,خوراک مرغ,خوراک گوشت,واویشکا
+220:همبرگر
+120:سیب‌زمینی سرخ‌کرده
+450:کباب سلطانی`.split('\n').forEach(l=>{const [w,names]=l.split(':');names.split(',').forEach(n=>WEIGHT[n]=+w);});
+`300:لازانیا سبزیجات,بوریتو,دونر کباب,موساکا
+250:کسادیا,پیده گوشت,پنکیک با شربت
+150:دیم‌سام,بال سوخاری تند,لاهماجون,کرپ شکلاتی,برگر ماهی
+100:اسپرینگ رول,تارت میوه,وافل,فیله ماهی سوخاری
+90:نان نان
+200:کباب آدانا,برگر ماهی
+60:براونی
+35:کوکی شکلاتی
+20:ماکارون فرانسوی
+80:سمبوسه میگو`.split('\n').forEach(l=>{const [g,names]=l.split(':');names.split(',').forEach(n=>WEIGHT[n]=+g);});
+function weightOf(f){
+ if(f.own)return 0;const u=f.u,said=u.match(/([۰-۹]+) (گرم|میلی)/);if(said)return faNum(said[1]);
+ if(WEIGHT[f.n])return WEIGHT[f.n];
+ if(u.includes('چای‌خوری'))return 6;
+ if(u.includes('قاشق'))return u.startsWith('دو')?40:u.startsWith('سه')?30:18;
+ if(u.includes('کفگیر'))return 100;
+ if(u.includes('استکان'))return 150;
+ if(u.includes('فنجان'))return 150;
+ if(u.includes('لیوان'))return 250;
+ if(u.includes('پرس'))return 450;
+ if(u.includes('بشقاب'))return f.g==='برنج و پلو'?300:f.g==='لبنیات و کنار غذا'?80:300;
+ if(u.includes('کاسه')){if(f.n==='پاپ‌کورن')return 30;if(u.includes('کوچک'))return 130;return f.g==='میوه و آجیل'||f.g==='سبزیجات'?150:f.n.startsWith('سالاد')?200:300;}
+ if(u.includes('مشت'))return 30;
+ return 0;}
+const isDrink=f=>f.g==='نوشیدنی'||/لیوان|استکان|فنجان|میلی/.test(f.u);
+// grams in one tablespoon, or 0 for food that is not eaten by the spoon
+function spoonOf(f){
+ if(f.own||isDrink(f)||/ته‌دیگ|ته‌چین|مرغ پخته/.test(f.n))return 0;
+ if(/قاشق غذاخوری/.test(f.u))return weightOf(f);
+ if(f.g==='برنج و پلو')return 20;if(f.g==='خورش')return 25;if(f.g==='حبوبات و غلات')return 15;if(f.g==='آش و سوپ')return 18;
+ if(/کاسه/.test(f.u)&&!['میوه و آجیل','سبزیجات'].includes(f.g))return 20;
+ return 0;}
+// what is counted: its name, and how many of them the listed calories are for. null means weigh it instead
+const COUNTS={'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6,'ده':10,'بیست':20};
+function countOf(f){
+ const u=f.u.replace(/\s*\(.*\)/,'');let m;
+ if(f.own||u==='غذای خودت')return {name:'تا',per:1};
+ if(m=u.match(/یک (قوطی کبریت|قاشق غذاخوری|قاشق چای‌خوری|کف دست|دیزی)/))return {name:m[1].startsWith('قاشق')?m[1].replace(' غذاخوری',''):m[1],per:1};
+ if(m=u.match(/^(دو|سه|چهار|پنج|شش|ده|بیست) ([^\s،]+)/))return {name:m[2],per:COUNTS[m[1]]};
+ if(u.startsWith('سه قاشق'))return {name:'قاشق',per:3};
+ if(m=u.match(/^یک ([^\s،]+)/))return {name:m[1],per:1};
+ if(u.startsWith('نصف'))return {name:u==='نصف'?'نصفه':u,per:1};
+ return null;}
+const PF=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}),PD=new Map();
+function pdate(d){const key=d.toDateString();let p=PD.get(key);if(!p)PD.set(key,p=PF.formatToParts(d));const g=t=>+p.find(x=>x.type===t).value;return {y:g('year'),m:g('month'),d:g('day')};}
+const faPlain=n=>String(n).replace(/\d/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);
+const back=i=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()-i,12);};
+const thisWeek=()=>DAYS.map((_,i)=>back(wd(new Date())-i));
+
+let main={goal:2000,weight:70,height:'',age:'',sex:'m',act:'1.375',water:8,habits:[],aims:[],runStart:0,ticks:null,weekStart:'',weeks:[]},days={},ready=false,view='today',wsel=wd(new Date()),msel=pdate(new Date()).m,metric='tasks',fresh=null,today=keyOf(new Date());
+const blank=()=>({meals:[],done:[],runs:[],water:0});
+// every change is kept on this device, and also in the account database when there is one; the newer copy wins
+const local={get(k){try{return JSON.parse(localStorage.getItem('daftar-'+k));}catch(e){return null;}},set(k,v){try{localStorage.setItem('daftar-'+k,JSON.stringify(v));return true;}catch(e){return false;}}};
+let remote=null,chain=Promise.resolve();
+async function read(k){const a=local.get(k);if(!remote)return a;const b=await remote.get(k);
+ if(a&&(!b||(a.at||0)>(b.at||0))){remote.set(k,a).catch(()=>{});return a;}return b;}
+const say=t=>$('note').textContent=t;
+function save(k,v){v.at=Date.now();const copy=JSON.parse(JSON.stringify(v)),kept=local.set(k,copy);
+ if(!remote){say(kept?'ذخیره روی همین دستگاه':'ذخیره نشد. حافظه مرورگر در دسترس نیست.');return;}
+ chain=chain.then(()=>remote.set(k,copy)).then(()=>say('')).catch(()=>say(kept?'فعلاً فقط روی همین دستگاه ذخیره شد.':'ذخیره نشد. اینترنت را بررسی کن.'));}
+const saveMain=()=>save('main',main);
+const day=()=>days[today]||(days[today]=blank()),saveDay=()=>save(today,day());
+const tasksFor=i=>main.habits.filter(h=>(h.wd??-1)===-1||h.wd===i);
+const burnedOf=d=>Math.round(d.runs.reduce((a,r)=>a+r.km*main.weight*1.036,0));
+const ticksOf=i=>(main.ticks&&main.ticks[i])||[];
+const doneOf=i=>tasksFor(i).filter(t=>ticksOf(i).includes(t.id)).length;
+const totals=()=>DAYS.reduce((a,_,i)=>[a[0]+doneOf(i),a[1]+tasksFor(i).length],[0,0]);
+const weekStartKey=()=>keyOf(thisWeek()[0]);
+// score out of 20 for a set of ticks, kept once per calendar week
+function record(start){
+ const [y,mo,dd]=start.slice(2).split('-').map(Number),j=pdate(new Date(y,mo-1,dd+3,12));
+ const old=main.weeks.find(w=>w.start===start),ticks={};
+ DAYS.forEach((_,i)=>ticks[i]=[...new Set([...(old?.ticks[i]||[]),...ticksOf(i)])]);
+ const done=DAYS.reduce((a,_,i)=>a+tasksFor(i).filter(t=>ticks[i].includes(t.id)).length,0),total=totals()[1];
+ if(!total)return null;
+ const w={start,y:j.y,m:j.m,done,total,score:Math.round(done/total*200)/10,ticks};
+ main.weeks=[...main.weeks.filter(x=>x.start!==start),w].sort((a,b)=>a.start<b.start?-1:1);return w;}
+// a week that was never closed by hand is closed when the next one begins
+function rollWeek(){const now=weekStartKey();if(main.weekStart===now)return false;
+ if(main.weekStart&&DAYS.some((_,i)=>ticksOf(i).length))record(main.weekStart);
+ if(main.weekStart)main.ticks={};main.weekStart=now;return true;}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const grade=v=>v>=17?'عالی':v>=14?'خوب':v>=10?'متوسط':'نیاز به تلاش';
+const tint=v=>v>=14?'#168a5b':v>=10?'#e9a100':'#e56a2c';
+function mark(label,v,has){const li=el('li','mark'),track=el('span','track'),i=el('i');track.append(i);li.append(el('span','t',label),track,el('b','',has?fa(v,1):'-'));
+ i.style.background=tint(v);requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=(has?v*5:0)+'%'));return li;}
+
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function button(text,fn,cls){const b=el('button',cls,text);b.type='button';b.onclick=fn;return b;}
+function row(id,...kids){const li=el('li',id===fresh?'new':'');li.append(...kids);return li;}
+function remove(name,fn,li){const b=button('حذف',()=>{const go=()=>{fn();render();};const r=b.closest('li');if(calm||!r)return go();r.animate([{opacity:1},{opacity:0,transform:'translateX(-40px)'}],{duration:220}).onfinish=go;},'del');b.textContent='×';b.setAttribute('aria-label','حذف '+name);return b;}
+// one sheet edits anything; it lives outside the lists, so redrawing them does not disturb typing
+let commit=null;
+const closeEdit=()=>{commit=null;$('editBox').hidden=true;document.body.style.overflow='';};
+function openEdit(title,fields,apply){$('editTitle').textContent=title;
+ const inputs=fields.map(f=>{const lab=el('label',f.half?'':'full',f.label),i=el('input');i.value=f.value;i.maxLength=140;if(f.num)i.inputMode=f.num;i.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('editSave').click();}});lab.append(i);return [lab,i];});
+ $('editFields').replaceChildren(...inputs.map(x=>x[0]));
+ commit=()=>{const bad=apply(inputs.map(x=>x[1].value.trim()));if(bad!==undefined){need2(inputs[bad][1]);return;}closeEdit();render();toast('تغییر ذخیره شد');};
+ $('editBox').hidden=false;document.body.style.overflow='hidden';}
+const need2=i=>{i.focus();i.animate([{transform:'translateX(0)'},{transform:'translateX(8px)'},{transform:'translateX(-8px)'},{transform:'translateX(0)'}],{duration:300});};
+$('editSave').onclick=()=>commit&&commit();$('editCancel').onclick=closeEdit;$('editBox').onclick=e=>{if(e.target===$('editBox'))closeEdit();};
+function pencil(name,open){const b=button('',open,'ed');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3"/></svg>';b.setAttribute('aria-label','ویرایش '+name);b.disabled=!ready;return b;}
+const editTask=t=>pencil(t.t,()=>openEdit('ویرایش کار',[{label:'اسم کار',value:t.t}],([v])=>{if(!v)return 0;const x=main.habits.find(h=>h.id===t.id);if(x){x.t=v;saveMain();}}));
+const editAim=a=>pencil(a.t,()=>openEdit('ویرایش هدف',[{label:'متن هدف',value:a.t}],([v])=>{if(!v)return 0;const x=main.aims.find(h=>h.id===a.id);if(x){x.t=v;saveMain();}}));
+// meals and runs belong to one day; remember which, in case midnight passes while the sheet is open
+const listed=m=>allFoods().find(f=>f.n===(m.f||m.t.split(' × ')[0]));
+const editMeal=m=>pencil(m.t,()=>{const k=today,f=FOODS.find(x=>x.n===(m.f||m.t.split(' × ')[0]));
+ if(f){const old=+latin(m.t.split(' × ')[1]||'1')||1;choose(f,m.u?m:{id:m.id,u:countOf(f)?'serving':'gram',q:old*(countOf(f)?.per||1)});return;}openEdit('ویرایش غذا',[{label:'اسم غذا',value:m.t},{label:'کالری',value:m.c,num:'numeric'}],([t,c])=>{const n=whole(c);if(!t)return 0;if(!n||n>10000)return 1;const x=days[k]?.meals.find(i=>i.id===m.id);if(x){x.t=t;x.c=n;save(k,days[k]);}});});
+const editRun=r=>pencil('دویدن',()=>{const k=today;openEdit('ویرایش دویدن',[{label:'کیلومتر',value:r.km,num:'decimal',half:true},{label:'دقیقه',value:r.min||'',num:'numeric',half:true}],([a,b])=>{const km=Number(latin(a)),min=b?whole(b):0;if(!(km>0&&km<=100))return 0;if(Number.isNaN(min))return 1;if(tooFast(km,min)){toast(FAST);return 1;}const x=days[k]?.runs.find(i=>i.id===r.id);if(x){x.km=km;x.min=min;save(k,days[k]);}});});
+// faster than any runner: most likely a typing mistake
+const tooFast=(km,min)=>min>0&&km/(min/60)>30,FAST='این سرعت ممکن نیست؛ کیلومتر و دقیقه را بررسی کن';
+function check(id,text,checked,toggle,extra){const lab=el('label'),c=el('input');c.type='checkbox';c.checked=checked;c.disabled=!ready;c.dataset.id=id;
+ c.onchange=()=>{const on=c.checked;toggle(on);render();if(on){const n=document.querySelector(`[data-id="${id}"]`);if(n){n.classList.add('pop');sparks(n);}}};
+ lab.append(c,el('span','t',text));return row(id,lab,...(extra||[]));}
+function fill(id,rows,emptyText){$(id).replaceChildren(...(rows.length?rows:[el('li','empty',emptyText)]));}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sparks(from,n=14,far=40){if(calm)return;const r=from.getBoundingClientRect();
+ for(let i=0;i<n;i++){const s=el('span','burst');s.style.background=['#168a5b','#e56a2c','#2479c9','#e9b424'][i%4];s.style.left=r.left+r.width/2+'px';s.style.top=r.top+r.height/2+'px';document.body.append(s);
+  const a=i/n*Math.PI*2,d=far*(.7+Math.random());s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+20}px) rotate(240deg)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove();}}
+function toast(text){$('toast')?.remove();const t=el('div','',text);t.id='toast';t.setAttribute('role','status');document.body.append(t);sparks(t,30,140);setTimeout(()=>t.remove(),2600);}
+let shownLeft=0,anim=0,entering=false;
+function countTo(v){cancelAnimationFrame(anim);const from=shownLeft,t0=performance.now(),go=t=>{const k=Math.min(1,(t-t0)/700);shownLeft=Math.round(from+(v-from)*(1-(1-k)**3));$('left').textContent=fa(Math.abs(shownLeft));if(k<1)anim=requestAnimationFrame(go);};anim=requestAnimationFrame(go);}
+function sky(h){const night=h<6||h>=18;$('sky').innerHTML=night?'<g class="orb"><path d="M33 12a16 16 0 1 0 10 27 14 14 0 0 1-10-27z" fill="#3d4a78"/></g><g fill="#e9b424"><circle class="orb" cx="40" cy="14" r="2"/><circle cx="46" cy="26" r="1.5"/></g>':'<g class="rays" stroke="#e9b424" stroke-width="3" stroke-linecap="round">'+Array.from({length:8},(_,i)=>`<path d="M27 4v6" transform="rotate(${i*45} 27 27)"/>`).join('')+'</g><circle class="orb" cx="27" cy="27" r="11" fill="#f2b705"/>';}
+const METRICS={tasks:['کارها','#168a5b',(x,i)=>doneOf(i),v=>fa(v)],cal:['کالری','#e56a2c',x=>x.meals.reduce((a,m)=>a+m.c,0),v=>fa(v)],water:['آب','#2479c9',x=>x.water,v=>fa(v)],run:['دویدن','#6a707a',x=>x.runs.reduce((a,r)=>a+r.km,0),v=>fa(v,1)]};
+const drawn={};
+function lineChart(id,values,labels,color,max,show,full){
+ const sig=JSON.stringify([values,labels,color,max]);if(drawn[id]===sig&&!full)return;drawn[id]=sig;
+ const W=320,top=22,H=130,n=values.length,x=i=>n===1?W/2:W-18-i*(W-36)/(n-1),y=v=>top+H-(max?v/max:0)*H;
+ const pts=values.map((v,i)=>[x(i),y(v)]),d=pts.map((p,i)=>{if(!i)return `M${p[0]} ${p[1]}`;const a=pts[i-1],m=(a[0]+p[0])/2;return `C${m} ${a[1]} ${m} ${p[1]} ${p[0]} ${p[1]}`;}).join('');
+ $(id).innerHTML=`<svg class="line" viewBox="0 0 ${W} 180" role="img">`
+  +[0,.5,1].map(k=>`<line class="grid" x1="8" x2="${W-8}" y1="${top+H*k}" y2="${top+H*k}"/>`).join('')
+  +(n>1?`<path class="area" fill="${color}" d="${d}L${pts[n-1][0]} ${top+H}L${pts[0][0]} ${top+H}Z"/><path class="stroke" pathLength="1" stroke="${color}" d="${d}"/>`:'')
+  +pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" stroke="${color}"/>`+(values[i]?`<text class="v" x="${p[0]}" y="${p[1]-10}">${show(values[i])}</text>`:'')+`<text x="${p[0]}" y="174">${labels[i]}</text>`).join('')+'</svg>';
+}
+function drawStats(full){
+ $('metrics').style.gridTemplateColumns='repeat(4,1fr)';
+ $('metrics').replaceChildren(...Object.entries(METRICS).map(([k,m])=>{const b=button(m[0]+(!isPro()&&k!=='tasks'?' 🔒':''),()=>{if(!isPro()&&k!=='tasks')return needPro('این نمودار در پلن اشتراک است');metric=k;drawStats();});b.setAttribute('aria-selected',k===metric);return b;}));
+ if(!isPro())metric='tasks';
+ const [,color,value,show]=METRICS[metric],vals=thisWeek().map((d,i)=>value(days[keyOf(d)]||blank(),i)),max=Math.max(...vals,metric==='cal'?main.goal:metric==='water'?main.water:1);
+ lineChart('chart',vals,SHORT,color,max,show,full);
+ const last=isPro()?main.weeks.slice(-26):[];
+ $('scoreLabel').textContent=last.length?`میانگین ${fa(avg(last.map(w=>w.score)),1)} از ۲۰`:'';
+ if(!isPro()){drawn.weekChart='';$('weekChart').replaceChildren(lockCard('تاریخچه نمره همه هفته‌ها'));return;}
+ if(!last.length){drawn.weekChart='';$('weekChart').replaceChildren(el('p','empty','وقتی «این هفته تمام شد» را بزنی، نمره‌اش اینجا می‌آید.'));return;}
+ lineChart('weekChart',last.map(w=>w.score),last.map(w=>{const [y,m,d]=w.start.slice(2).split('-').map(Number),j=pdate(new Date(y,m-1,d,12));return `${fa(j.d)}/${fa(j.m)}`;}),'#168a5b',20,v=>fa(v,1),full);
+}
+
+const bar=(id,part,all)=>{$(id).firstChild.style.width=(all?Math.min(1,part/all)*100:0)+'%';};
+function rollTo(id,v,dec=0,full){const e=$(id),from=full?0:+e.dataset.n||0;if(!full&&+e.dataset.n===v)return;e.dataset.n=v;if(calm){e.textContent=fa(v,dec);return;}
+ const t0=performance.now(),go=t=>{const k=Math.max(0,Math.min(1,(t-t0)/800));e.textContent=fa(from+(v-from)*(1-(1-k)**3),dec);if(k<1&&+e.dataset.n===v)requestAnimationFrame(go);};requestAnimationFrame(go);}
+function summary(full){const list=thisWeek().map(d=>days[keyOf(d)]||blank()),ate=list.filter(d=>d.meals.length);
+ rollTo('sTasks',totals()[0],0,full);rollTo('sCal',Math.round(avg(ate.map(d=>d.meals.reduce((a,m)=>a+m.c,0)))),0,full);
+ rollTo('sWater',list.reduce((a,d)=>a+d.water,0),0,full);rollTo('sKm',list.reduce((a,d)=>a+d.runs.reduce((x,r)=>x+r.km,0),0),1,full);}
+function drawDays(today){const box=$('wdays');
+ if(!box.children.length)box.replaceChildren(...DAYS.map((n,i)=>{const b=button('',()=>{wsel=i;render();for(const e of [$('weekTasks'),$('dayProg')])if(!calm)e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});});b.append(el('span','',SHORT[i]),el('b'),el('i'));return b;}));
+ thisWeek().forEach((d,i)=>{const b=box.children[i],n=tasksFor(i).length;b.children[1].textContent=fa(pdate(d).d);b.children[2].style.setProperty('--p',(n?doneOf(i)/n*100:0)+'%');b.classList.toggle('now',i===today);b.setAttribute('aria-pressed',i===wsel);b.setAttribute('aria-label',`${DAYS[i]}، ${fa(doneOf(i))} از ${fa(n)} کار`);b.disabled=!ready;});}
+const QUICK=['ورزش','مطالعه','پیاده‌روی','خواب به‌موقع','مرتب کردن اتاق'];
+function bubbles(){if(calm)return;for(let i=0;i<9;i++){const b=el('span','bubble');b.style.left=15+Math.random()*70+'%';$('tank').append(b);b.animate([{transform:'translateY(0) scale(.6)',opacity:.8},{transform:`translateY(-${60+Math.random()*70}px) scale(1.2)`,opacity:0}],{duration:800+Math.random()*700,delay:i*60,fill:'backwards'}).onfinish=()=>b.remove();}}
+function render(){
+ const now=new Date(),h=now.getHours(),j=pdate(now);
+ $('hello').textContent=(h<5?'شب بخیر':h<11?'صبح بخیر':h<17?'روز بخیر':h<20?'عصر بخیر':'شب بخیر')+(main.name?`، ${main.name}`:'');
+ $('date').textContent=`${DAYS[wd(now)]} ${fa(j.d)} ${MONTHS[j.m-1]} ${faPlain(j.y)}`;
+ if($('sky').dataset.h!=String(h)){$('sky').dataset.h=h;sky(h);}
+ const d=days[today]||blank(),w=wd(now),list=tasksFor(w),done=doneOf(w);
+ $('dayBar').firstChild.style.width=(list.length?done/list.length*100:0)+'%';
+ const eaten=d.meals.reduce((a,m)=>a+m.c,0),burned=burnedOf(d),left=main.goal-eaten+burned,over=left<0;
+ $('calCard').classList.toggle('over',over);countTo(left);$('leftLabel').textContent=over?'کالری اضافه':'کالری مانده';
+ $('arc').style.strokeDashoffset=377*(1-Math.min(1,eaten/(main.goal+burned)));
+ $('goal').textContent=fa(main.goal);$('eaten').textContent=fa(eaten);$('burned').textContent=fa(burned);
+ fill('meals',d.meals.map(m=>row(m.id,el('span','t',m.t),el('span','n',fa(m.c)+' کالری'),editMeal(m),remove(m.t,()=>{const x=day();x.meals=x.meals.filter(i=>i.id!==m.id);saveDay();}))),'هنوز غذایی ثبت نشده.');
+ for(const c of $('cats').children)c.disabled=!ready;
+ $('waterGoal').textContent=fa(main.water);const pct=Math.min(1,d.water/main.water),left2=main.water-d.water;
+ $('waterSum').textContent=left2>0?`${fa(left2)} لیوان مانده`:'کامل شد';rollTo('waterNow',d.water);$('waterPct').textContent=`از ${fa(main.water)} لیوان`;
+ $('tank').querySelector('u').style.transform=`translateY(${pct?100-pct*108:108}%)`;$('tank').classList.toggle('deep',pct>=.55);
+ const km=d.runs.reduce((a,r)=>a+r.km,0);$('runSum').textContent=d.runs.length?`${fa(d.runs.length)} نوبت امروز`:'';rollTo('runTotalKm',km,2);rollTo('runTotalMin',d.runs.reduce((a,r)=>a+(r.min||0),0));rollTo('runTotalCal',burned);$('runState').textContent=main.runStart?'در حال دویدن':'آماده‌ای؟';
+ fill('runs',d.runs.map(r=>row(r.id,el('span','t',`${fa(r.km,2)} کیلومتر`+(r.min?` در ${fa(r.min)} دقیقه`:'')),el('span','n',fa(Math.round(r.km*main.weight*1.036))+' کالری'),editRun(r),remove('دویدن',()=>{const x=day();x.runs=x.runs.filter(i=>i.id!==r.id);saveDay();}))),'بعد از دویدن مسافت را بنویس.');
+ $('runCard').classList.toggle('running',!!main.runStart);$('runBtn').textContent=main.runStart?'پایان دویدن':'شروع دویدن';tick();
+ if(view==='week'){
+ // weekly plan
+ drawDays(w);
+ $('weekTitle').textContent=`برنامه ${DAYS[wsel]}`;
+ const nSel=tasksFor(wsel).length;$('dayCount').textContent=nSel?`${fa(doneOf(wsel))} از ${fa(nSel)}`:'';bar('dayProg',doneOf(wsel),nSel);
+ $('quick').replaceChildren(...(nSel||!ready?[]:QUICK.map((t,i)=>{const b=button('+ '+t,()=>{fresh=uid();main.habits.push({id:fresh,t,wd:wsel});saveMain();render();fresh=null;});b.style.animationDelay=i*.05+'s';return b;})));
+ fill('weekTasks',tasksFor(wsel).map(t=>check(t.id,t.t,ticksOf(wsel).includes(t.id),on=>{main.ticks={...main.ticks,[wsel]:on?[...ticksOf(wsel),t.id]:ticksOf(wsel).filter(i=>i!==t.id)};saveMain();if(on&&doneOf(wsel)===tasksFor(wsel).length)toast(`همه کارهای ${DAYS[wsel]} انجام شد`);},[...((t.wd??-1)===-1?[el('span','tag','هر روز')]:[]),editTask(t),remove(t.t,()=>{main.habits=main.habits.filter(x=>x.id!==t.id);saveMain();})])),`برای ${DAYS[wsel]} هنوز چیزی ننوشته‌ای.`);
+ const [wDone,wTotal]=totals();$('weekLive').textContent=wTotal?`${fa(wDone)} از ${fa(wTotal)} کار`:'';bar('weekProg',wDone,wTotal);}
+ if(view==='goals'){
+ // goals
+ const aimRows=p=>main.aims.filter(a=>a.p===p).map(a=>check(a.id,a.t,a.done,on=>{a.done=on;saveMain();},[editAim(a),remove(a.t,()=>{main.aims=main.aims.filter(x=>x.id!==a.id);saveMain();})]));
+ if($('monthSel').dataset.now!==String(j.m)){$('monthSel').dataset.now=j.m;$('monthSel').replaceChildren(...MONTHS.map((n,i)=>new Option(i+1===j.m?`این ماه (${n})`:n,i+1)));}
+ $('monthSel').value=msel;const mine=main.aims.filter(a=>a.p===`${j.y}-${msel}`);$('monthSum').textContent=mine.length?`${fa(mine.filter(a=>a.done).length)} از ${fa(mine.length)}`:'';bar('monthBar',mine.filter(a=>a.done).length,mine.length);fill('aims',aimRows(`${j.y}-${msel}`),`برای ${MONTHS[msel-1]} هدفی ننوشته‌ای.`);
+ $('yearTitle').textContent=`هدف‌های سال ${faPlain(j.y)}`;const ya=main.aims.filter(a=>a.p===String(j.y)),yd=ya.filter(a=>a.done).length;$('yearSum').textContent=ya.length?`${fa(yd)} از ${fa(ya.length)}`:'';bar('yearBar',yd,ya.length);fill('yearAims',aimRows(String(j.y)),'برای امسال هدفی ننوشته‌ای.');
+ }
+ if(view==='stats'&&!entering){drawStats();summary();}
+ drawPro();
+ for(const c of document.querySelectorAll('main input:not([type=checkbox]),main select,#drink,#undrink,#runBtn,#endWeek,#taskAdd,#mealAdd,#runAdd,#aimAdd,#yearAdd,#goalSave,#calcBtn,#less,#more,#editGoal,#goalBox input,#goalBox select'))c.disabled=!ready;
+}
+function tick(){const s=main.runStart?Math.floor((Date.now()-main.runStart)/1000):0;$('clock').textContent=faPlain(`${pad(Math.floor(s/60))}:${pad(s%60)}`);}
+// the date moves on by itself
+setInterval(()=>{if(main.runStart)tick();const k=keyOf(new Date());if(ready&&k!==today){if(rollWeek())saveMain();today=k;wsel=wd(new Date());msel=pdate(new Date()).m;days[k]=days[k]||blank();render();}},1000);
+
+// plain buttons and the Enter key, without form submission
+function action(btn,inputs,fn){const go=()=>{if(!ready)return;fn();render();fresh=null;};$(btn).onclick=go;for(const i of inputs)$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}});}
+const need=id=>{$(id).focus();$(id).animate([{transform:'translateX(0)'},{transform:'translateX(8px)'},{transform:'translateX(-8px)'},{transform:'translateX(0)'}],{duration:300});};
+action('taskAdd',['taskIn'],()=>{const t=$('taskIn').value.trim();if(!t)return need('taskIn');if(!isPro()&&tasksFor(wsel).length>=LIMIT.tasks)return needPro('در رایگان تا ۳ کار برای هر روز');fresh=uid();main.habits.push({id:fresh,t,wd:wsel});$('taskIn').value='';saveMain();});
+action('aimAdd',['aimIn'],()=>{const t=$('aimIn').value.trim();if(!t)return need('aimIn');if(!isPro()&&main.aims.filter(a=>a.p===`${pdate(new Date()).y}-${msel}`).length>=LIMIT.month)return needPro('در رایگان تا ۲ هدف برای ماه');fresh=uid();main.aims.push({id:fresh,t,p:`${pdate(new Date()).y}-${msel}`,done:false});$('aimIn').value='';saveMain();});
+action('yearAdd',['yearIn'],()=>{const t=$('yearIn').value.trim();if(!t)return need('yearIn');if(!isPro()&&main.aims.filter(a=>a.p===String(pdate(new Date()).y)).length>=LIMIT.year)return needPro('در رایگان فقط ۱ هدف سال');fresh=uid();main.aims.push({id:fresh,t,p:String(pdate(new Date()).y),done:false});$('yearIn').value='';saveMain();});
+const FREE=new Set('سنگک (نان),بربری (نان),لواش (نان),تافتون (نان),نان تست,تخم‌مرغ آب‌پز,تخم‌مرغ نیمرو,املت گوجه,پنیر سفید,پنیر خامه‌ای,کره,خامه,عسل,مربا,عدسی,حلیم,خوراک لوبیا,برنج سفید پخته,چلو سفید,عدس‌پلو,لوبیاپلو,زرشک‌پلو با مرغ,استانبولی‌پلو,قورمه‌سبزی با برنج,قیمه با برنج,قورمه‌سبزی (فقط خورش),قیمه سیب‌زمینی (فقط خورش),فسنجان (فقط خورش),چلوکباب کوبیده,کباب کوبیده,جوجه‌کباب,چلو جوجه‌کباب,سینه مرغ پخته,ران مرغ پخته,گوشت قرمز پخته,تن ماهی,ماهی کبابی,آبگوشت,ماکارونی,کتلت,کوکو سبزی,سیب‌زمینی آب‌پز,سیب‌زمینی سرخ‌کرده,پیتزا,همبرگر,ساندویچ کالباس,ساندویچ فلافل,آش رشته,سوپ جو,سوپ مرغ و سبزیجات,گوجه‌فرنگی,خیار سبز,کاهو,هویج,پیاز,سیب,موز,پرتقال,نارنگی,انار,انگور,هندوانه,خربزه,خرما,گردو,بادام,پسته,شیر کم‌چرب,شیر پرچرب,ماست کم‌چرب,ماست پرچرب,دوغ,سالاد شیرازی,سالاد فصل بدون سس,روغن,شله‌زرد,بستنی وانیلی,کیک ساده,بیسکویت,قند,آب,چای تلخ,چای با دو قند,قهوه تلخ,آب‌میوه,نوشابه,شیرموز'.split(','));
+// food search: what starts with the typed letters comes first
+const norm=t=>t.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/[\u200c\-()،]/g,' ').replace(/\s+/g,' ').trim();
+let chosen=null,q=1,cat='';
+const allFoods=()=>[...(main.mine||[]),...FOODS];
+const known=new WeakMap(),keyed=f=>{let k=known.get(f);if(!k){const n=norm(f.n);k=[n,f,' '+n];known.set(f,k);}return k;};
+// only names, or words in a name, that begin with what was typed; letters from the middle are used only when nothing begins with them
+function matches(text){const t=norm(text),sp=' '+t,head=[],word=[],all=allFoods();
+ for(const f of all){const k=keyed(f);if(k[0].startsWith(t))k[0]===t?head.unshift(f):head.push(f);else if(k[2].includes(sp))word.push(f);}
+ let found=head.concat(word);if(!found.length&&t.length>1){const x=t.replace(/ /g,'');found=all.filter(f=>keyed(f)[0].replace(/ /g,'').includes(x));}
+ return found;}
+function marked(name,typed){const span=el('span'),line=el('span','nm'),flat=name.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\-()،]/g,' '),at=typed?(' '+flat).indexOf(' '+norm(typed)):-1;
+ if(at<0)line.textContent=name;else line.append(name.slice(0,at),el('em','',name.slice(at,at+norm(typed).length)),name.slice(at+norm(typed).length));
+ span.append(line);return span;}
+function suggest(){
+ const text=$('mealName').value.trim();$('clearFood').hidden=!text&&!cat;
+ let list=text?matches(text).slice(0,12):cat?FOODS.filter(f=>f.g===cat):[];
+ const items=list.map(f=>{const b=button('',()=>choose(f)),name=marked(f.n,text);name.append(el('small','',f.u));const open=isPro()||FREE.has(f.n);b.append(name,el('b','',open?fa(f.c):'🔒'));if(!open){b.className='locked';b.onclick=()=>needPro('کالری این غذا در پلن اشتراک است');}return b;});
+ if(text&&!list.some(f=>norm(f.n)===norm(text))){const b=button('',()=>choose({n:text,u:'غذای خودت؛ کالری را بنویس',c:0,own:true})),name=el('span','',`ثبت «${text}»`);name.append(el('small','',isPro()?'در فهرست نیست؟ خودت کالری‌اش را بنویس':'ثبت غذای دلخواه در پلن اشتراک است'));b.append(name,el('b','',isPro()?'+':'🔒'));if(!isPro()){b.className='locked';b.onclick=()=>needPro('غذای دلخواه در پلن اشتراک است');}items.push(b);}
+ // only when the list would be hidden behind the keyboard, move the box up, once and without animation
+ if(items.length&&document.activeElement===$('mealName')){const top=$('mealName').getBoundingClientRect().top,h=window.visualViewport?.height||innerHeight;if(top>h*.4)scrollBy({top:top-12,behavior:'instant'});}
+ $('sugg').replaceChildren(...items.map((b,i)=>{const li=el('li');li.style.animationDelay=Math.min(i,8)*.03+'s';li.append(b);return li;}));
+}
+function drawCats(){$('cats').replaceChildren(...Object.keys(FOOD_GROUPS).map(g=>{const b=button(g,()=>{cat=cat===g?'':g;$('mealName').value='';closePick();drawCats();suggest();});b.setAttribute('aria-pressed',g===cat);b.disabled=!ready;return b;}));}
+let unit='serving',editing=null;
+function choose(f,was){chosen=f;editing=was?was.id:null;
+ const k=countOf(f);unit=was?.u||(k||f.own?'serving':'gram');q=was?.q??(k?k.per:1);
+ if(unit==='gram')$('gramIn').value=was?.g||weightOf(f);
+ $('pickName').textContent=f.n;$('pickUnit').textContent=f.u;
+ const own=!!f.own;$('mealCal').readOnly=!own;$('mealCal').value=own?'':f.c;$('mealCal').placeholder=own?'عدد کالری':'';$('calLabel').textContent=own?'کالری (روی بسته یا دستور غذا)':'کالری';
+ $('mealAdd').textContent=was?'ذخیره تغییر':'ثبت غذا';
+ drawUnits();amount();
+ $('sugg').replaceChildren();$('mealName').value='';cat='';drawCats();$('clearFood').hidden=true;$('pick').hidden=false;$('mealName').blur();
+ if(own)$('mealCal').focus();else $('pick').scrollIntoView({block:was?'center':'nearest',behavior:calm?'auto':'smooth'});}
+function drawUnits(){const f=chosen,w=weightOf(f),sp=spoonOf(f),k=f.own?null:countOf(f),list=[];
+ if(k)list.push(['serving',k.name]);
+ if(w)list.push(['gram',isDrink(f)?'میلی‌لیتر':'گرم']);
+ if(sp&&!/قاشق/.test(f.u))list.push(['spoon','قاشق']);
+ if(f.g==='برنج و پلو'&&!/کفگیر|ته‌دیگ|ته‌چین/.test(f.n+f.u))list.push(['ladle','کفگیر']);
+ $('units').hidden=list.length<2;$('units').style.gridTemplateColumns=`repeat(${list.length},1fr)`;
+ $('units').replaceChildren(...list.map(([id,t])=>{const b=button(t,()=>{unit=id;q=id==='spoon'?3:id==='serving'?k.per:1;if(id==='gram')$('gramIn').value=w;drawUnits();amount();});b.setAttribute('aria-selected',id===unit);return b;}));
+ const g=unit==='gram';$('gramRow').hidden=!g;$('qtyRow').hidden=g||!!f.own;$('qtyLabel').textContent=unit==='serving'?`چند ${k?k.name:'تا'}؟`:unit==='spoon'?'چند قاشق غذاخوری؟':'چند کفگیر؟';
+ if(g){$('gramLabel').textContent=isDrink(f)?'چند میلی‌لیتر؟':'چند گرم؟';
+  $('gramChips').replaceChildren(...(isDrink(f)?[100,200,250,330,500]:[30,50,100,200,300]).map(n=>button(fa(n),()=>{$('gramIn').value=n;amount();})));}}
+// calories follow from the chosen unit and amount
+const perCount=()=>countOf(chosen)?.per||1;
+function eatenWeight(){const f=chosen;return unit==='gram'?whole($('gramIn').value)||0:unit==='spoon'?q*spoonOf(f):unit==='ladle'?q*100:q/perCount()*weightOf(f);}
+function amount(){if(!chosen)return;$('qtyNum').textContent=fa(q,1);const f=chosen;if(f.own){$('approx').textContent='';return;}
+ const w=weightOf(f),g=eatenWeight(),c=unit==='serving'?Math.round(f.c*q/perCount()):w?Math.round(f.c*g/w):0;$('mealCal').value=c||'';
+ $('approx').textContent=w&&unit!=='gram'?`تقریباً ${fa(Math.round(g))} ${isDrink(f)?'میلی‌لیتر':'گرم'}`:'';}
+function mealLabel(){const n=chosen.n;if(chosen.own)return n;
+ if(unit==='gram')return `${n}، ${fa(eatenWeight())} ${isDrink(chosen)?'میلی‌لیتر':'گرم'}`;
+ if(unit==='spoon')return `${n}، ${fa(q,1)} قاشق`;if(unit==='ladle')return `${n}، ${fa(q,1)} کفگیر`;
+ return `${n}، ${fa(q,1)} ${countOf(chosen).name}`;}
+function closePick(){chosen=null;editing=null;$('pick').hidden=true;}
+function step(by){if(!chosen)return;const ones=unit==='spoon'||(unit==='serving'&&perCount()>1),d=ones?Math.sign(by):by;q=Math.min(ones?100:20,Math.max(ones?1:.5,q+d));amount();$('qtyNum').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:220});}
+$('qLess').onclick=()=>step(-.5);$('qMore').onclick=()=>step(.5);
+$('gramIn').oninput=amount;
+let typing=0;
+const search=()=>{clearTimeout(typing);typing=0;suggest();};
+$('mealName').oninput=()=>{if(chosen)closePick();if(cat){cat='';drawCats();}clearTimeout(typing);typing=setTimeout(search,110);};
+$('mealName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(typing)search();$('sugg').querySelector('button')?.click();}};
+$('clearFood').onclick=()=>{$('mealName').value='';cat='';drawCats();suggest();};
+function fly(c){if(calm)return;const a=$('mealAdd').getBoundingClientRect(),chip=el('div','fly','+'+fa(c));document.body.append(chip);chip.style.left=a.left+a.width/2-30+'px';chip.style.top=a.top+'px';
+ $('calCard').querySelector('.ring').scrollIntoView({block:'center',behavior:'smooth'});
+ setTimeout(()=>{const r=$('left').getBoundingClientRect(),dx=r.left+r.width/2-(a.left+a.width/2),dy=r.top-chip.getBoundingClientRect().top;
+  chip.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.6)`,opacity:.2}],{duration:600,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{chip.remove();const ring=$('calCard').querySelector('.ring');ring.classList.remove('bump');ring.offsetWidth;ring.classList.add('bump');sparks($('left'),16,70);};},450);}
+action('mealAdd',['mealCal','gramIn'],()=>{const c=whole($('mealCal').value);if(!chosen||!c||c>10000)return need('mealCal');fresh=uid();
+ const entry={id:editing||fresh,t:mealLabel(),c};
+ if(!chosen.own)Object.assign(entry,{f:chosen.n,u:unit,q,g:unit==='gram'?eatenWeight():0});
+ const list=day().meals,at=list.findIndex(m=>m.id===entry.id);if(at<0)list.push(entry);else list[at]=entry;
+ if(chosen.own){main.mine=[{n:chosen.n,u:'غذای خودت',c},...(main.mine||[]).filter(f=>f.n!==chosen.n)].slice(0,100);saveMain();}
+ saveDay();if(at<0)fly(c);else toast('تغییر ذخیره شد');closePick();});
+action('runAdd',['runKm','runMin'],()=>{const km=Number(latin($('runKm').value)),min=whole($('runMin').value)||0;if(!(km>0&&km<=100))return need('runKm');if(tooFast(km,min)){toast(FAST);return need('runMin');}fresh=uid();day().runs.push({id:fresh,km,min});$('runKm').value=$('runMin').value='';saveDay();sparks($('runSum'),18);});
+action('goalSave',['goalIn'],()=>{const g=whole($('goalIn').value);if(!g||g<800||g>8000)return need('goalIn');
+ if(main.age&&main.age<18&&g<1600){toast('بدنت در حال رشد است؛ کمتر از ۱۶۰۰ نگذار');return need('goalIn');}main.goal=g;closeGoal();saveMain();toast(`هدف روزانه: ${fa(g)} کالری`);});
+action('calcBtn',[],()=>{const w=whole($('weightIn').value),h=whole($('heightIn').value),a=whole($('ageIn').value);
+ if(!(a>=10&&a<=100)){toast('این محاسبه از ۱۰ سال به بالاست');return need('ageIn');}
+ if(!(w>=20&&w<=300))return need('weightIn');if(!(h>=100&&h<=230))return need('heightIn');
+ Object.assign(main,{weight:w,height:h,age:a,sex:$('sexIn').value,act:$('actIn').value});
+ const boy=main.sex==='m';
+ if(a<18){ // children and teenagers: the Institute of Medicine energy requirement, which includes growth
+  const pa=(boy?[1,1.13,1.26,1.42]:[1,1.16,1.31,1.56])[$('actIn').selectedIndex],m=h/100;
+  main.goal=Math.round((boy?88.5-61.9*a+pa*(26.7*w+903*m):135.3-30.8*a+pa*(10*w+934*m))+25);}
+ else main.goal=(10*w+6.25*h-5*a+(boy?5:-161))*Number(main.act);
+ main.goal=Math.round(main.goal/10)*10;closeGoal();saveMain();toast(`هدف روزانه: ${fa(main.goal)} کالری`);});
+action('runBtn',[],()=>{if(!main.runStart&&!isPro())return needPro('تایمر دویدن در پلن اشتراک است');if(!main.runStart)main.runStart=Date.now();else{$('runMin').value=Math.max(1,Math.round((Date.now()-main.runStart)/60000));main.runStart=0;setTimeout(()=>$('runKm').focus(),50);}saveMain();});
+$('monthSel').onchange=()=>{msel=Number($('monthSel').value);render();};
+let armed=0;
+$('endWeek').onclick=()=>{if(!ready)return;
+ if(!totals()[1])return toast('اول برای روزهای هفته کار بنویس');
+ if(!totals()[0])return toast('هنوز هیچ کاری را تیک نزده‌ای');
+ if(Date.now()-armed>4000){armed=Date.now();$('endWeek').textContent='مطمئنی؟ دوباره بزن';setTimeout(()=>$('endWeek').textContent='این هفته تمام شد',4000);return;}
+ armed=0;rollWeek();const w=record(main.weekStart);main.ticks={};$('endWeek').textContent='این هفته تمام شد';saveMain();render();toast(`نمره هفته: ${fa(w.score,1)} از ۲۰`);};
+action('drink',[],()=>{const x=day();if(x.water>=30)return;x.water++;saveDay();bubbles();const tk=$('tank');tk.classList.remove('pour');requestAnimationFrame(()=>tk.classList.add('pour'));if(x.water===main.water)toast('آب امروز کامل شد');});
+action('undrink',[],()=>{const x=day();if(x.water<1)return;x.water--;saveDay();});
+action('less',[],()=>{main.water=Math.max(1,main.water-1);saveMain();});
+action('more',[],()=>{main.water=Math.min(20,main.water+1);saveMain();});
+const closeGoal=()=>{$('goalBox').hidden=true;document.body.style.overflow='';};
+$('editGoal').onclick=()=>{$('goalBox').hidden=false;document.body.style.overflow='hidden';$('goalIn').value=main.goal;for(const k of ['weight','height','age'])$(k+'In').value=main[k]||'';$('sexIn').value=main.sex;$('actIn').value=main.act;};
+$('goalClose').onclick=closeGoal;$('goalBox').onclick=e=>{if(e.target===$('goalBox'))closeGoal();};
+drawCats();
+function show(v){const tabs=[...document.querySelectorAll('[data-v]')],at=x=>tabs.findIndex(b=>b.dataset.v===x),dir=Math.sign(at(v)-at(view));view=v;tabs.forEach((b,i)=>{const on=b.dataset.v===v;b.setAttribute('aria-selected',on);if(on)$('slider').style.transform=`translateX(${-i*100}%)`;$('p-'+b.dataset.v).hidden=!on;});
+ scrollTo({top:0,behavior:'instant'});entering=true;render();entering=false;if(v==='stats'){drawStats(true);summary(true);}
+ if(dir&&!calm)$('p-'+v).animate([{transform:`translate3d(${-dir*28}px,0,0)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.25,1,.5,1)'});}
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>show(b.dataset.v);
+
+let sx=0,sy=0,swipe=false;
+document.addEventListener('touchstart',e=>{swipe=e.touches.length===1&&!e.target.closest('input,select,#cats,#goalBox,#editBox,#proBox,#adBox,#welcome,nav');if(swipe){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}},{passive:true});
+document.addEventListener('touchend',e=>{if(!swipe)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<80||Math.abs(dx)<Math.abs(dy)*2)return;
+ const order=['today','week','goals','stats'],n=order[order.indexOf(view)+(dx>0?1:-1)];if(n)show(n);},{passive:true});
+let wStep=0,wCups=8;
+const steps=()=>[...document.querySelectorAll('.step')];
+function wShow(i){wStep=i;steps().forEach((e,k)=>e.hidden=k!==i);[...document.querySelectorAll('.dots i')].forEach((d,k)=>d.classList.toggle('on',k===i));$('wNext').textContent=['شروع کنیم','ادامه','برو به تراز'][i];}
+function welcome(){wCups=main.water;$('wWater').textContent=fa(wCups);$('wName').value=main.name||'';wShow(0);$('welcome').hidden=false;document.body.style.overflow='hidden';}
+function wDone(keep){if(keep){main.name=$('wName').value.trim();main.water=wCups;}main.welcomed=true;saveMain();$('welcome').hidden=true;document.body.style.overflow='';render();if(keep)toast(main.name?`خوش آمدی، ${main.name}`:'خوش آمدی');}
+$('wNext').onclick=()=>wStep<2?wShow(wStep+1):wDone(true);$('wSkip').onclick=()=>wDone(false);
+$('wName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('wName').blur();wShow(2);}};
+const cups=by=>{wCups=Math.min(20,Math.max(1,wCups+by));$('wWater').textContent=fa(wCups);$('wWater').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:250});};
+$('wLess').onclick=()=>cups(-1);$('wMore').onclick=()=>cups(1);
+// the keyboard is up when the visible height has clearly shrunk; hiding it with the back button brings the bar back
+let fullH=0,fullW=0;
+function keyboard(){const h=window.visualViewport?.height||innerHeight;if(innerWidth!==fullW){fullW=innerWidth;fullH=0;}fullH=Math.max(fullH,h);document.body.classList.toggle('typing',fullH-h>150);}
+addEventListener('resize',keyboard);window.visualViewport?.addEventListener('resize',keyboard);keyboard();
+// prices in toman; nothing is charged yet. A real release has to check the purchase on a server
+const PLANS=[['۱ ماهه',50000,'',''],['۲ ماهه',80000,'۲۰٪ ارزان‌تر',''],['۳ ماهه',99000,'۳۴٪ ارزان‌تر','به‌صرفه‌ترین']];
+let plan=2;
+const isPro=()=>false; // تا وقتی خرید واقعی ساخته شود
+function drawPlans(){$('plans').replaceChildren(...PLANS.map(([n,p,off,tag],i)=>{const b=button('',()=>{plan=i;drawPlans();});b.append(...(tag?[el('em','',tag)]:[]),el('span','',n),el('b','',fa(p)),el('small','','تومان'),el('small','',off||'\u00a0'));b.setAttribute('aria-pressed',i===plan);return b;}));}
+const closePro=()=>{$('proBox').hidden=true;document.body.style.overflow='';};
+function openPro(){drawPlans();$('proBox').hidden=false;document.body.style.overflow='hidden';}
+$('proOpen').onclick=$('proTop').onclick=openPro;
+$('proClose').onclick=closePro;$('proBox').onclick=e=>{if(e.target===$('proBox'))closePro();};
+$('proBuy').onclick=()=>toast('خرید بعد از انتشار برنامه در بازار فعال می‌شود');
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockCard(text){const b=button('',openPro,'lock');b.innerHTML=LOCK;b.append(el('span','',text));return b;}
+function needPro(text){toast(text);openPro();}
+const LIMIT={tasks:3,month:2,year:1};
+
+// focus timer
+let focusMin=25;
+const left=()=>Math.max(0,Math.ceil((main.focusEnd-Date.now())/1000));
+const clockText=sec=>faPlain(`${pad(Math.floor(sec/60))}:${pad(sec%60)}`);
+function focusTick(){if(!ready||!main.focusEnd)return;const sec=left();if($('focusClock'))$('focusClock').textContent=clockText(sec);
+ if(!sec){const d=day();d.focus=(d.focus||0)+main.focusLen;main.focusEnd=0;saveDay();saveMain();render();toast('آفرین! تمرکز تمام شد');}}
+setInterval(focusTick,1000);
+function drawFocus(){$('focusSum').textContent=day().focus?`امروز ${fa(day().focus)} دقیقه`:'';
+ if(!isPro())return $('focusBox').replaceChildren(lockCard('تایمر تمرکز برای درس و کار'));
+ const on=!!main.focusEnd,clock=el('div','',clockText(on?left():focusMin*60));clock.id='focusClock';
+ const mins=el('div','mins');mins.append(...[15,25,45].map(m=>{const b=button(`${fa(m)} دقیقه`,()=>{focusMin=m;drawFocus();});b.disabled=on;b.setAttribute('aria-pressed',m===(on?main.focusLen:focusMin));return b;}));
+ $('focusBox').replaceChildren(clock,mins,button(on?'توقف':'شروع تمرکز',()=>{if(main.focusEnd)main.focusEnd=0;else{main.focusLen=focusMin;main.focusEnd=Date.now()+focusMin*60000;}saveMain();drawFocus();},'main wide'));}
+
+// ready-made plans
+const SETS={'روز درس':['۴۵ دقیقه درس','مرور درس‌ها','۲۰ دقیقه مطالعه آزاد'],'روز ورزش':['۱۰ دقیقه گرم کردن','تمرین اصلی','کشش و سرد کردن'],'صبح پرانرژی':['یک لیوان آب','مرتب کردن تخت','۱۰ دقیقه نرمش'],'خواب خوب':['گوشی کنار','۱۰ صفحه کتاب','خواب سر وقت'],'خانه مرتب':['مرتب کردن اتاق','شستن ظرف‌ها','جمع کردن لباس‌ها'],'زبان':['۱۰ لغت جدید','۱۵ دقیقه شنیدن','یک متن کوتاه']};
+function drawReady(){if(!isPro())return $('ready').replaceChildren(lockCard('۶ برنامه آماده برای درس، ورزش و خواب'));
+ $('ready').replaceChildren(...Object.entries(SETS).map(([name,list])=>button(name,()=>{const have=new Set(tasksFor(wsel).map(t=>t.t)),add=list.filter(t=>!have.has(t));
+  for(const t of add)main.habits.push({id:uid(),t,wd:wsel});if(add.length){saveMain();render();}toast(add.length?`به ${DAYS[wsel]} اضافه شد`:'قبلاً اضافه شده');})));}
+
+// report for the current Persian month
+let monthFor='';
+async function drawMonth(){if(!isPro()){monthFor='';return $('monthBox').replaceChildren(lockCard('جمع‌بندی کامل ماه: کالری، آب، دویدن و تمرکز'));}
+ const n=pdate(new Date()),keys=Array.from({length:n.d},(_,i)=>keyOf(back(i)));monthFor=keys[0];
+ const list=(await Promise.all(keys.map(async k=>days[k]||await read(k).catch(()=>null)))).filter(Boolean).map(d=>Object.assign(blank(),d));
+ const ate=list.filter(d=>d.meals.length),sum=f=>list.reduce((a,d)=>a+f(d),0),box=el('div','tiles');
+ for(const [v,t,c,dec] of [[Math.round(avg(ate.map(d=>d.meals.reduce((a,m)=>a+m.c,0)))),'میانگین کالری روزانه','to'],[sum(d=>d.water),'لیوان آب','tb'],[sum(d=>d.runs.reduce((a,r)=>a+r.km,0)),'کیلومتر دویدن','tk',1],[sum(d=>d.focus||0),'دقیقه تمرکز','tg']]){const e=el('div',c);e.append(el('b','',fa(v,dec||0)),el('span','',t));box.append(e);}
+ if(isPro())$('monthBox').replaceChildren(el('p','hint',`${MONTHS[n.m-1]}: ${fa(list.filter(d=>d.meals.length||d.water||d.runs.length||d.focus).length)} روز ثبت‌شده`),box);}
+
+function drawMedals(){if(!isPro()){$('medalSum').textContent='';return $('medals').replaceChildren(lockCard('مدال‌های پیشرفت'));}
+ const d=day(),w=main.weeks,list=[['🍽️','اولین غذا',d.meals.length>0||w.length>0],['💧','آب کامل امروز',d.water>=main.water],['✅','۵ کار این هفته',totals()[0]>=5],['🏁','اولین هفته',w.length>0],['⭐','نمره ۱۶ به بالا',w.some(x=>x.score>=16)],['🔥','۴ هفته ثبت',w.length>=4],['🏃','اولین دویدن',d.runs.length>0],['⏱️','اولین تمرکز',(d.focus||0)>0],['🎯','یک هدف رسیده',main.aims.some(a=>a.done)]];
+ $('medals').replaceChildren(...list.map(([i,t,got])=>{const e=el('div',got?'got':'');e.append(el('i','',i),el('span','',t));return e;}));$('medalSum').textContent=`${fa(list.filter(x=>x[2]).length)} از ${fa(list.length)}`;}
+
+// copy what was eaten yesterday
+$('again').onclick=async()=>{if(!ready)return;if(!isPro())return needPro('تکرار غذای دیروز در پلن اشتراک است');
+ const k=keyOf(back(1)),d=days[k]||await read(k).catch(()=>null);if(!d?.meals?.length)return toast('دیروز غذایی ثبت نشده');
+ day().meals.push(...d.meals.map(m=>({...m,id:uid()})));saveDay();render();toast('غذاهای دیروز اضافه شد');};
+
+function drawPro(){const pro=isPro();$('proTop').textContent=pro?'ویژه ✓':'اشتراک';$('proState').textContent=pro?'حالت ویژه روشن است':'همه امکانات برنامه را باز کن';
+ if(view==='week'){drawFocus();drawReady();}
+ if(view==='stats'){drawMedals();drawMonth();}
+ $('runBtn').textContent=main.runStart?'پایان دویدن':pro?'شروع دویدن':'تایمر دویدن (اشتراک)';}
+// shown once each time the app is opened, never to subscribers
+const closeAd=()=>{$('adBox').hidden=true;document.body.style.overflow='';};
+function showAd(){if(isPro())return;$('adBox').hidden=false;document.body.style.overflow='hidden';}
+$('adClose').onclick=$('adLater').onclick=closeAd;$('adGo').onclick=()=>{closeAd();openPro();};
+$('adBox').onclick=e=>{if(e.target===$('adBox'))closeAd();};
+async function start(){
+ show('today');
+ try{
+  if(window.claude?.use){try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const id=db&&user?await user.id():null;
+   if(id){const ref=k=>db.doc(`data/users/${id}/${k}`);remote={async get(k){const s=await ref(k).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null;},set:(k,v)=>ref(k).set(v)};}}catch(e){remote=null;}}
+  const keys=thisWeek().map(keyOf);
+  const all=await Promise.all(['main',...keys].map(k=>read(k).catch(e=>{const a=local.get(k);if(a)return a;throw e;})));
+  main=Object.assign(main,all[0]);keys.forEach((k,i)=>days[k]=Object.assign(blank(),all[i+1]));ready=true;say(remote?'':'ذخیره روی همین دستگاه');
+  // ticks made with the earlier version move into this week
+  if(!main.ticks){main.ticks={};thisWeek().forEach((d,i)=>{const done=days[keyOf(d)]?.done;if(done?.length)main.ticks[i]=done;});}
+  if(rollWeek())saveMain();
+  if(!main.welcomed)welcome();else showAd();
+ }catch(e){say('اطلاعات باز نشد. صفحه را دوباره باز کن.');}
+ render();
+}
+start();
+</script>
+
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>
